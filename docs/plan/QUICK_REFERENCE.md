@@ -335,7 +335,7 @@ Week 6: Deploy
 - [ ] GitHub Pages enabled
 - [ ] GitHub Actions workflow working
 - [ ] First deploy successful
-- [ ] Site accessible at github.io
+- [ ] Site accessible at `https://sukbuk.github.io/website/`
 
 ### Analytics
 - [ ] Google Analytics 4 installed
@@ -355,7 +355,7 @@ Week 6: Deploy
 ### GitHub Setup
 ```bash
 # Repository name
-sukosulaimon.github.io
+website
 
 # Enable Pages
 Settings > Pages > Deploy from gh-pages branch
@@ -366,7 +366,7 @@ Add: .github/workflows/deploy.yml
 
 ### Key Configuration Files
 ```
-vite.config.ts         # Base URL for github.io deployment
+vite.config.js         # Base URL for the /website/ project-site deployment
 tailwind.config.ts     # Design tokens
 tsconfig.json          # TypeScript strict mode
 .github/workflows/deploy.yml  # Auto-deploy

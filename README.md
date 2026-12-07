@@ -65,7 +65,7 @@ docs/tasks/       working plan, lessons and review notes
 ## Deployment
 
 Pushes to `main` run `npm run verify` and publish `source/dist` to the `gh-pages` branch. For this
-repository name, GitHub Pages serves the site at `https://sukbuk.github.io/github.io/`. The build
+repository name, GitHub Pages serves the site at `https://sukbuk.github.io/website/`. The build
 uses that project path for assets, client-side routes, canonical URLs and the web manifest, and
 writes one HTML file per route, a 404 fallback, `sitemap.xml`, `robots.txt` and `llms.txt`.
 

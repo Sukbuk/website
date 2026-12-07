@@ -6,7 +6,8 @@ import { renderShell } from '../../../source/src/engine/static/html';
 import { jsonLdFor } from '../../../source/src/engine/static/jsonld';
 import { buildStaticSite, robotsTxt, sitemapXml } from '../../../source/src/engine/static/site';
 
-const template = readFileSync(new URL('../../../source/index.html', import.meta.url), 'utf8');
+const baseUrl = `${new URL(content.site.seo.url).pathname.replace(/\/$/, '')}/`;
+const template = readFileSync(new URL('../../../source/index.html', import.meta.url), 'utf8').replaceAll('%BASE_URL%', baseUrl);
 const files = buildStaticSite(template);
 const byPath = (p: string) => files.find((f) => f.path === p)?.contents ?? '';
 const shellPath = (url: string) => (url === '/' ? 'index.html' : `${url.slice(1)}/index.html`);
@@ -66,9 +67,9 @@ describe('buildStaticSite', () => {
   it('marks the CRM noindex and hides it from crawlers', () => {
     expect(byPath('crm/index.html')).toContain('name="robots" content="noindex, nofollow"');
     expect(byPath('index.html')).not.toContain('noindex');
-    expect(sitemapXml()).not.toContain('/github.io/crm');
-    expect(robotsTxt()).toContain('Allow: /github.io/');
-    expect(robotsTxt()).toContain('Disallow: /github.io/crm');
+    expect(sitemapXml()).not.toContain('/website/crm');
+    expect(robotsTxt()).toContain('Allow: /website/');
+    expect(robotsTxt()).toContain('Disallow: /website/crm');
     expect(robotsTxt()).toContain(`Sitemap: ${content.site.seo.url}/sitemap.xml`);
   });
 
@@ -88,9 +89,10 @@ describe('buildStaticSite', () => {
 
   it('keeps canonical URLs and the web manifest under the project-site path', () => {
     expect(pageMeta('/services').canonical).toBe(`${content.site.seo.url}/services/`);
-    expect(byPath('manifest.webmanifest')).toContain('"start_url": "/github.io/"');
-    expect(byPath('manifest.webmanifest')).toContain('"src": "/github.io/favicon.svg"');
-    expect(byPath('index.html')).toContain('href="/github.io/contact"');
+    expect(byPath('manifest.webmanifest')).toContain('"start_url": "/website/"');
+    expect(byPath('manifest.webmanifest')).toContain('"src": "/website/favicon.svg"');
+    expect(byPath('index.html')).toContain('href="/website/contact"');
+    expect(byPath('index.html')).toContain('href="/website/manifest.webmanifest"');
   });
 });
 

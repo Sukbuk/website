@@ -68,7 +68,7 @@ git push origin main
 ## 📊 Project Structure
 
 ```
-github.io/
+website/
 ├── 📄 README.md                    ← Full documentation
 ├── ⚡ QUICKSTART.md                ← 2-min setup
 ├── 📊 IMPLEMENTATION_STATUS.md     ← What's built
@@ -107,7 +107,7 @@ github.io/
 cd source
 npm install
 
-# Development server (http://localhost:5173/github.io/)
+# Development server (http://localhost:5173/website/)
 npm run dev
 
 # Production build

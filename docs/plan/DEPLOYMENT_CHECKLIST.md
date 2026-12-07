@@ -1,5 +1,5 @@
 # Deployment Checklist
-**GitHub Pages Deployment for sukosulaimon.github.io**
+**GitHub Pages Deployment for the `website` repository**
 
 ---
 
@@ -89,7 +89,7 @@
 ## Deployment Steps (GitHub Pages)
 
 ### Step 1: Repository Setup
-- [ ] Repository name: `sukosulaimon.github.io` OR `github.io` (if organization)
+- [ ] Repository name: `website`
 - [ ] Repository is public
 - [ ] Main branch is default branch
 - [ ] Repository description filled in
@@ -126,7 +126,7 @@ Navigate to: **Settings > Pages**
 - [ ] No failed workflow runs
 
 ### Step 5: Live Site Verification
-- [ ] Site accessible at `https://sukosulaimon.github.io`
+- [ ] Site accessible at `https://sukbuk.github.io/website/`
 - [ ] All pages load correctly
 - [ ] No 404 errors in console
 - [ ] CSS and JavaScript loaded correctly
@@ -220,7 +220,7 @@ ns-37.awsdns-04.com
 
 ### DNS Verification
 - [ ] DNS lookup shows GitHub nameservers
-- [ ] CNAME record resolves to `sukosulaimon.github.io`
+- [ ] CNAME record resolves to `sukbuk.github.io`
 - [ ] HTTPS certificate provisioned
 - [ ] Site accessible via custom domain
 - [ ] Redirect from github.io to custom domain works

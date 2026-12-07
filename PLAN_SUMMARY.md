@@ -6,7 +6,7 @@
 A comprehensive plan to build a **modern, interactive static website** showcasing Suko Sulaimon's professional expertise as a Senior Technical Consultant at Autodesk. The site will serve as both a **professional resume** and a **services/consulting platform**, deployed via GitHub Pages with opportunity for future expansion.
 
 **Total Effort:** 4-6 weeks (Phase 1 MVP)  
-**Deployment:** GitHub Pages (github.io) with optional custom domain  
+**Deployment:** GitHub Pages project site (`https://sukbuk.github.io/website/`) with optional custom domain
 **Ongoing:** 2-4 hours/week maintenance & content updates  
 
 ---
@@ -83,7 +83,7 @@ Analytics:   Google Analytics 4
 ## 📁 Project Structure
 
 ```
-github.io/
+website/
 ├── src/
 │   ├── components/       # React component library
 │   ├── pages/            # Page components (Home, Resume, Services, etc.)
@@ -144,7 +144,7 @@ github.io/
 - [ ] Final QA and go-live
 
 **Deliverables:**
-- ✅ Live website at `sukosulaimon.github.io`
+- ✅ Live website at `sukbuk.github.io/website`
 - ✅ All pages functional and responsive
 - ✅ Contact form working
 - ✅ Analytics tracking active
@@ -249,7 +249,7 @@ github.io/
 2. **Content Depth:** Short bios or comprehensive case studies?
 3. **Lead Capture:** Simple form or full CRM integration?
 4. **Timeline:** Aggressive (4 weeks) or sustainable (8 weeks)?
-5. **Custom Domain:** Launch on github.io or custom domain?
+5. **Custom Domain:** Launch on `sukbuk.github.io/website` or custom domain?
 6. **Budget:** Self-hosted or willing to pay for services?
 7. **Future Services:** Will consulting be offered? At what price?
 8. **Brand Personality:** Corporate-professional vs approachable-technical?
@@ -324,7 +324,7 @@ github.io/
 ## 🌐 GitHub Pages Deployment
 
 ### Quick Start
-1. Ensure repository is `sukosulaimon.github.io` or `<username>.github.io`
+1. Ensure repository is named `website` under the correct GitHub account
 2. Repository must be public
 3. Add `.github/workflows/deploy.yml` with build + deploy steps
 4. Push to main branch
