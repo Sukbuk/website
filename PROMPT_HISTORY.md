@@ -149,3 +149,15 @@ docs/plan/
 > [Pasted Image showing a GitHub Pages 404 at `sukbuk.github.io/github.io/`]
 
 **Result**: Configured Vite, React Router and generated site metadata/assets for the repository's project URL, and removed the remaining `source/public/CNAME` custom-domain file.
+
+---
+
+## GitHub repository renamed to website
+
+**Date**: 2026-12-06
+
+**Prompt**:
+
+> instead of github.io, i chnged the folder project to "website", make sure all the references apply as well. I will redploy if needed.
+
+**Result**: Updated the project-site base path, generated URLs, tests, documentation and local Git remote to use the renamed `website` repository.

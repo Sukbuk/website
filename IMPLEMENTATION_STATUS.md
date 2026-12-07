@@ -120,7 +120,7 @@ A fully functional, production-ready static website has been successfully implem
 ### Option 1: GitHub Pages (Recommended)
 1. Push code to GitHub repository
 2. GitHub Actions automatically builds and deploys on push to `main`
-3. Site appears at `https://github.com/sukosulaimon/github.io` (or custom domain if configured)
+3. Site appears at `https://sukbuk.github.io/website/` (or custom domain if configured)
 
 ### Option 2: Manual Deployment
 ```bash
@@ -142,7 +142,7 @@ npm run build
 cd source
 npm install
 npm run dev
-# Opens http://localhost:5173/github.io/
+# Opens http://localhost:5173/website/
 ```
 
 ### Build for Production

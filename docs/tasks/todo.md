@@ -26,7 +26,7 @@ Verified against the working tree. Build currently succeeds (291 kB JS / 34 kB C
 |---|---|---|---|
 | 1 | Blocker | **The entire design system is dead code.** `tailwind.config.js` is Tailwind v3 syntax; the project runs Tailwind v4, which ignores it. There is no `@config` or `@theme` anywhere. The custom type scale, spacing scale, and `primary`/`secondary` tokens never reach the browser. | `source/tailwind.config.js`; `source/src/styles/globals.css:1` |
 | 2 | Blocker | **Light mode does not exist.** `useTheme` toggles `.dark` on `<html>`, but every surface is hardcoded (`bg-slate-950`, `text-slate-100`) and there is not one `dark:` variant in the codebase. The toggle is a no-op. | `source/src/hooks/useTheme.ts`; `source/src/App.tsx:16` |
-| 3 | Blocker | **Deploy path is wrong.** `base: '/github.io/'` and `basename="/github.io"` versus `cname: suko.dev`. On a custom apex domain the site serves from root, so every asset 404s. | `source/vite.config.js:7`; `source/src/App.tsx:14`; `.github/workflows/deploy.yml:36` |
+| 3 | Blocker | **Project-site deploy path must match the repository name.** Use `/website/` for the renamed repository; if a custom domain is configured later, switch the base path to `/`. | `source/vite.config.js`; `source/src/App.tsx`; `.github/workflows/deploy.yml` |
 | 4 | High | **Dead duplicate entrypoints.** `App.jsx`, `main.jsx`, `index.css`, `App.css` are leftover Vite template files carrying an unrelated purple `#aa3bff` theme. `index.css` is the only consumer of `public/icons.svg`. | `source/src/` |
 | 5 | High | **Contrast failure.** `.btn-ghost` renders `#1E40AF` on `#020617` at **2.31:1**. Fails WCAG AA by a wide margin. | `source/src/styles/globals.css` (`.btn-ghost`); `Button.tsx` ghost variant |
 | 6 | Medium | **Emoji used as icons**—`☀️ 🌙 ✕ ☰` in the nav, `✓` as list bullets throughout. | `Navigation.tsx:47,55`; `Portfolio.tsx:60`; `Services.tsx:35` |
@@ -607,3 +607,12 @@ chunk.
 | Reduced motion | Emulated: scroll behavior is `auto`; transition and animation durations are `0.01ms` |
 | Bundle budget | Initial route JS 190,597 bytes gzip; CSS 13,579 bytes gzip—within the approved 200 kB / 15 kB caps |
 | Whitespace | `git diff --check` clean |
+
+## 22. Rename project path to website
+
+- [x] Update Vite's GitHub Pages base path and generated canonical/metadata URLs.
+- [x] Update path-dependent static-site tests and project-name references in documentation.
+- [x] Point the local `origin` remote at `Sukbuk/website` and verify the production build.
+
+**Review:** The project path is now `/website/`; GitHub Pages host-domain references remain unchanged.
+**Verification:** `cd source && npm run verify` passes, and the built HTML points to `/website/manifest.webmanifest`.

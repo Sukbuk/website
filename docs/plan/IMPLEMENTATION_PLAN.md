@@ -3,7 +3,7 @@
 
 **Status:** Planning Phase  
 **Created:** 2026-11-11  
-**Target Deployment:** GitHub Pages (github.io)  
+**Target Deployment:** GitHub Pages project site at `https://sukbuk.github.io/website/`
 **Opportunity:** Expandable to full-stack with custom domain
 
 ---
@@ -320,7 +320,7 @@ CI/CD:        GitHub Actions
 
 **Repository Structure:**
 ```
-github.io/
+website/
 ├── src/
 │   ├── components/
 │   │   ├── Hero.tsx
@@ -490,7 +490,7 @@ github.io/
 ### 5.1 GitHub Pages Deployment
 
 **Setup:**
-- [ ] Repository: `sukosulaimon.github.io` (or custom domain)
+- [ ] Repository: `website` (or custom domain)
 - [ ] Branch: `main` (source) → published automatically
 - [ ] GitHub Actions workflow for build and deploy
 - [ ] Environment variables for sensitive data (API keys, etc.)
@@ -636,7 +636,7 @@ Week 6:       QA, Performance Optimization, Deployment
 2. **Content depth:** Short bios or comprehensive case studies?
 3. **Lead capture:** Simple email form or full CRM integration?
 4. **Timeline:** Aggressive (4 weeks) or sustainable (8 weeks)?
-5. **Custom domain:** Launch on `github.io` then custom, or custom from start?
+5. **Custom domain:** Launch on `sukbuk.github.io/website` then custom, or custom from the start?
 6. **Budget:** Self-hosted only, or willing to pay for services (email, forms, analytics)?
 7. **Future services:** Will consulting be offered? At what price point?
 8. **Brand personality:** Corporate-professional vs approachable-technical?

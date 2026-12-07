@@ -197,7 +197,7 @@ GitHub Actions handles the rest!
 Edit `source/tailwind.config.js`
 
 **Q: Where's my website live?**
-After deployment: `https://github.com/username/github.io` (or custom domain)
+After deployment: `https://<username>.github.io/website/` (or custom domain)
 
 **Q: What if something breaks?**
 See [QUICKSTART.md](./QUICKSTART.md#-troubleshooting) - Troubleshooting section
@@ -243,7 +243,7 @@ Or jump right in:
 cd source
 npm install
 npm run dev
-# Opens http://localhost:5173/github.io/
+# Opens http://localhost:5173/website/
 ```
 
 ---

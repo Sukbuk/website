@@ -14,7 +14,7 @@ npm install
 npm run dev
 ```
 
-Visit `http://localhost:5173/github.io/` in your browser. Done! 🎉
+Visit `http://localhost:5173/website/` in your browser. Done! 🎉
 
 ### 2. Make Changes
 
