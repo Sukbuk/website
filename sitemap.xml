@@ -1,107 +1,107 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://sukbuk.github.io/github.io/</loc>
+    <loc>https://sukbuk.github.io/website/</loc>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://sukbuk.github.io/github.io/services/</loc>
+    <loc>https://sukbuk.github.io/website/services/</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://sukbuk.github.io/github.io/services/advise/</loc>
+    <loc>https://sukbuk.github.io/website/services/advise/</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sukbuk.github.io/github.io/services/build/</loc>
+    <loc>https://sukbuk.github.io/website/services/build/</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sukbuk.github.io/github.io/services/run/</loc>
+    <loc>https://sukbuk.github.io/website/services/run/</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sukbuk.github.io/github.io/services/embed/</loc>
+    <loc>https://sukbuk.github.io/website/services/embed/</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sukbuk.github.io/github.io/services/enable/</loc>
+    <loc>https://sukbuk.github.io/website/services/enable/</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sukbuk.github.io/github.io/consulting/</loc>
+    <loc>https://sukbuk.github.io/website/consulting/</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sukbuk.github.io/github.io/coaching/</loc>
+    <loc>https://sukbuk.github.io/website/coaching/</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sukbuk.github.io/github.io/pricing/</loc>
+    <loc>https://sukbuk.github.io/website/pricing/</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://sukbuk.github.io/github.io/quote/</loc>
+    <loc>https://sukbuk.github.io/website/quote/</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://sukbuk.github.io/github.io/toolkit/</loc>
+    <loc>https://sukbuk.github.io/website/toolkit/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://sukbuk.github.io/github.io/toolkit/roi-calculator/</loc>
+    <loc>https://sukbuk.github.io/website/toolkit/roi-calculator/</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://sukbuk.github.io/github.io/toolkit/readiness-assessment/</loc>
+    <loc>https://sukbuk.github.io/website/toolkit/readiness-assessment/</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://sukbuk.github.io/github.io/toolkit/tech-radar/</loc>
+    <loc>https://sukbuk.github.io/website/toolkit/tech-radar/</loc>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://sukbuk.github.io/github.io/portfolio/</loc>
+    <loc>https://sukbuk.github.io/website/portfolio/</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sukbuk.github.io/github.io/insights/</loc>
+    <loc>https://sukbuk.github.io/website/insights/</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://sukbuk.github.io/github.io/insights/fixed-price-or-time-and-materials/</loc>
+    <loc>https://sukbuk.github.io/website/insights/fixed-price-or-time-and-materials/</loc>
     <lastmod>2026-11-12</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://sukbuk.github.io/github.io/insights/what-a-discovery-sprint-delivers/</loc>
+    <loc>https://sukbuk.github.io/website/insights/what-a-discovery-sprint-delivers/</loc>
     <lastmod>2026-11-05</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://sukbuk.github.io/github.io/insights/automation-roi-back-of-envelope/</loc>
+    <loc>https://sukbuk.github.io/website/insights/automation-roi-back-of-envelope/</loc>
     <lastmod>2026-10-22</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://sukbuk.github.io/github.io/insights/adoption-beats-features/</loc>
+    <loc>https://sukbuk.github.io/website/insights/adoption-beats-features/</loc>
     <lastmod>2026-10-08</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://sukbuk.github.io/github.io/book/</loc>
+    <loc>https://sukbuk.github.io/website/book/</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sukbuk.github.io/github.io/trust/</loc>
+    <loc>https://sukbuk.github.io/website/trust/</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://sukbuk.github.io/github.io/resume/</loc>
+    <loc>https://sukbuk.github.io/website/resume/</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://sukbuk.github.io/github.io/contact/</loc>
+    <loc>https://sukbuk.github.io/website/contact/</loc>
     <priority>0.8</priority>
   </url>
 </urlset>
