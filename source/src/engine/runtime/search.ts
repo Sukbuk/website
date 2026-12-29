@@ -1,5 +1,5 @@
 export type SearchKind =
-  | 'page' | 'service' | 'package' | 'project' | 'article' | 'faq' | 'radar' | 'tool' | 'action';
+  | 'page' | 'capability' | 'project' | 'article' | 'faq' | 'radar' | 'tool' | 'action';
 
 export interface SearchItem {
   id: string;
@@ -15,11 +15,11 @@ export interface SearchItem {
 }
 
 const KIND_ORDER: Record<SearchKind, number> = {
-  action: 0, page: 1, tool: 2, package: 3, service: 4, project: 5, article: 6, radar: 7, faq: 8,
+  action: 0, page: 1, tool: 2, capability: 3, project: 4, article: 5, radar: 6, faq: 7,
 };
 
 const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
-const tokens = (s: string) => norm(s).split(/[^a-z0-9$.]+/).filter(Boolean);
+const tokens = (s: string) => norm(s).split(/[^a-z0-9]+/).filter(Boolean);
 
 function isSubsequence(needle: string, hay: string): boolean {
   let i = 0;

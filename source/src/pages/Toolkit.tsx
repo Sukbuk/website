@@ -11,8 +11,8 @@ import { PageHero } from '../components/ui/PageHero';
 
 const PRINCIPLES: { icon: IconName; title: string; body: string }[] = [
   { icon: 'lock', title: 'No email to see the answer', body: 'Every result appears on the page. Asking for a copy is always optional.' },
-  { icon: 'eye', title: 'Your numbers stay in your browser', body: 'Inputs are kept on this device and in the page address so you can share a result. Nothing is sent unless you choose to.' },
-  { icon: 'scale', title: 'Honest about what they are', body: 'These are working estimates and self-assessments, not audits or guarantees.' },
+  { icon: 'eye', title: 'Your inputs stay on your device', body: 'Tools do not send answers to a server. Readiness answers appear in the address so you can choose to share that result.' },
+  { icon: 'scale', title: 'Honest about what they are', body: 'These are working estimates and self-assessments, not audits, forecasts or guarantees.' },
 ];
 
 export default function Toolkit() {
@@ -24,8 +24,8 @@ export default function Toolkit() {
     <>
       <PageHero
         eyebrow="Toolkit"
-        title="Free tools that give a real answer"
-        lede="Work out whether a project pays back, see where your team stands, or price a piece of work. Each one gives you a result on the page without asking for an email."
+        title="Useful tools for clearer decisions"
+        lede="Explore workflow capacity, reflect on team readiness and understand technology choices. Each tool gives you a result without asking for an email."
       />
 
       <section aria-labelledby="tools-heading" className="container-base py-12 md:py-16">

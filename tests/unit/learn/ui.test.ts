@@ -97,7 +97,7 @@ describe('recently used labels', () => {
   });
 
   it('is null when the signal was never recorded', () => {
-    expect(lastUsedLabel(behavior('2027-01-10T09:00:00Z'), 'roi-calculated', now)).toBeNull();
+    expect(lastUsedLabel(behavior('2027-01-10T09:00:00Z'), 'finder-used', now)).toBeNull();
     expect(lastUsedLabel(behavior('2027-01-10T09:00:00Z'), undefined, now)).toBeNull();
   });
 });

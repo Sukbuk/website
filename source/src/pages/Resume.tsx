@@ -43,10 +43,6 @@ export default function Resume() {
                     <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
                       <div>
                         <h3>{job.position}</h3>
-                        <p className="font-semibold text-accent-ink">{job.company}</p>
-                        {job.formerly && (
-                          <p className="spec-label mt-0.5">Formerly {job.formerly}</p>
-                        )}
                       </div>
                       <p className="spec-label sm:pt-2 sm:text-right">
                         {formatMonth(job.startDate)}–{job.endDate ? formatMonth(job.endDate) : 'Present'}
@@ -122,7 +118,7 @@ export default function Resume() {
             <SpecList>
               <SpecRow label="Experience" stacked>{YEARS}+ years</SpecRow>
               <SpecRow label="Role" stacked>{current.position}</SpecRow>
-              <SpecRow label="Employer" stacked>{current.company}</SpecRow>
+              <SpecRow label="Current role" stacked>{current.position}</SpecRow>
               <SpecRow label="Location" stacked>{site.location}</SpecRow>
             </SpecList>
           </Panel>
@@ -138,8 +134,8 @@ export default function Resume() {
 
           <Panel tone="alt">
             <h2 className="text-lg">Interested?</h2>
-            <p className="mt-2 text-sm text-ink-muted">Price a project yourself, or talk to the person who would do the work.</p>
-            <Button to="/quote" size="sm" iconRight="arrow-right" className="mt-4">Get a quote</Button>
+            <p className="mt-2 text-sm text-ink-muted">Map a workflow challenge or talk it through with the person who would do the work.</p>
+            <Button to="/scope" size="sm" iconRight="arrow-right" className="mt-4">Map a workflow</Button>
           </Panel>
         </aside>
       </div>

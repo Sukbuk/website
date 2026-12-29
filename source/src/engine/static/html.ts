@@ -10,6 +10,7 @@ export interface ShellParts {
   jsonLd: readonly object[];
   /** Plain HTML shown only when JavaScript is off. */
   noscript: string;
+  ogSiteName?: string;
   /** Overrides og:type (default "website"). */
   ogType?: string;
 }
@@ -32,6 +33,7 @@ export function renderShell(template: string, meta: PageMeta, parts: ShellParts)
   html = swap(html, /<meta name="description"[^>]*>/, `<meta name="description" content="${escapeHtml(description)}" />`, 'meta description');
   html = swap(html, /<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${escapeHtml(canonical)}" />`, 'canonical link');
   html = swap(html, /<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${escapeHtml(title)}" />`, 'og:title');
+  if (parts.ogSiteName) html = swap(html, /<meta property="og:site_name"[^>]*>/, `<meta property="og:site_name" content="${escapeHtml(parts.ogSiteName)}" />`, 'og:site_name');
   html = swap(html, /<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${escapeHtml(description)}" />`, 'og:description');
   html = swap(html, /<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${escapeHtml(canonical)}" />`, 'og:url');
   if (parts.ogType) html = swap(html, /<meta property="og:type"[^>]*>/, `<meta property="og:type" content="${escapeHtml(parts.ogType)}" />`, 'og:type');

@@ -22,7 +22,7 @@ export interface ReadinessResult {
   level: { id: string; label: string; summary: string };
   /** The lowest-scoring dimension that has at least one answer. */
   weakest: string | null;
-  nextStep: { dimension: string; packageId: string; headline: string; body: string } | null;
+  nextStep: { dimension: string; capabilityId: string; headline: string; body: string } | null;
 }
 
 const percent = (fraction: number) => Math.round(fraction * 100);
@@ -72,7 +72,7 @@ export function scoreReadiness(assessment: Assessment, answers: ReadinessAnswers
     level: { id: reached.id, label: reached.label, summary: reached.summary },
     weakest: weakestId,
     nextStep: step
-      ? { dimension: step.dimension, packageId: step.packageId, headline: step.headline, body: step.body }
+      ? { dimension: step.dimension, capabilityId: step.capabilityId, headline: step.headline, body: step.body }
       : null,
   };
 }

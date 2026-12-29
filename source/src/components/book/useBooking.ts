@@ -27,7 +27,6 @@ export interface BookingFlow {
   detected: string | null;
   zones: ZoneOption[];
   meeting: MeetingType | undefined;
-  pkgId: string | undefined;
   cells: DayCell[];
   /** The day shown in the time grid: the chosen day, else the first with any times. */
   dayCell: DayCell | undefined;
@@ -41,10 +40,8 @@ export interface BookingFlow {
   restart: () => void;
 }
 
-const PACKAGE_IDS = content.packages.map((p) => p.id);
-
 /**
- * All booking state lives in the address (`?type=&pkg=&tz=&day=&slot=`), so a half-finished request survives a
+ * All booking state lives in the address (`?type=&tz=&day=&slot=`), so a half-finished request survives a
  * refresh and can be shared. Everything else is derived from it.
  */
 export function useBookingFlow(): BookingFlow {
@@ -53,7 +50,7 @@ export function useBookingFlow(): BookingFlow {
   const [now] = useState(() => new Date());
   const [detected] = useState(detectTimeZone);
 
-  const state = useMemo(() => parseBookingParams(params, cfg, PACKAGE_IDS), [params, cfg]);
+  const state = useMemo(() => parseBookingParams(params, cfg), [params, cfg]);
   const businessTz = cfg.timezone;
   const visitorTz = state.tz ?? detected ?? businessTz;
   const zones = useMemo(() => zoneOptions(detected, businessTz, now), [detected, businessTz, now]);
@@ -79,8 +76,8 @@ export function useBookingFlow(): BookingFlow {
   );
 
   const chooseMeeting = useCallback(
-    (id: string) => write({ type: id, pkg: state.pkg, tz: state.tz }),
-    [write, state.pkg, state.tz],
+    (id: string) => write({ type: id, tz: state.tz }),
+    [write, state.tz],
   );
   const chooseZone = useCallback(
     (zone: string) => write({ ...state, tz: zone, day: slot ? undefined : state.day }),
@@ -91,7 +88,7 @@ export function useBookingFlow(): BookingFlow {
     (next: Slot) => write({ ...state, day: dayCell?.day ?? state.day, slot: next.start }),
     [write, state, dayCell],
   );
-  const restart = useCallback(() => write({ pkg: state.pkg, tz: state.tz }), [write, state.pkg, state.tz]);
+  const restart = useCallback(() => write({ tz: state.tz }), [write, state.tz]);
 
   return {
     cfg,
@@ -101,7 +98,6 @@ export function useBookingFlow(): BookingFlow {
     detected,
     zones,
     meeting,
-    pkgId: state.pkg,
     cells,
     dayCell,
     views,

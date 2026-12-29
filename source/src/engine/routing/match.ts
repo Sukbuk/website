@@ -43,7 +43,7 @@ export function fillPattern(pattern: string, params: Record<string, string>): st
     .join('/');
 }
 
-/** Specificity: more static segments rank higher, so `/pricing` beats `/:practice`. */
+/** Specificity: more static segments rank higher, so `/scope` beats `/:practice`. */
 export function specificity(pattern: string): number {
   const segs = pattern.split('/').filter(Boolean);
   if (segs.length === 0) return 1000;

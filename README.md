@@ -1,76 +1,50 @@
-# suko.dev: a services site that runs on a spec
+# SukSmith AEC technology studio
 
-A static, interactive website for a software and IT services business, built as a proof of concept and
-a template. Visitors can find the right service, price a project, read the guarantees and book a call
-without a sales conversation. The owner manages the resulting leads in a local-first CRM console.
+A static, interactive proof of concept for an independent AEC technology practice. The public
+experience focuses on capabilities, workflow opportunities, practical constraints and anonymized
+work stories. It does not publish commercial terms or collect leads into a server-side system.
 
-It is deployed to GitHub Pages and needs no server.
+## Public experience
 
-## What is in it
-
-| Area | What it does |
+| Area | Purpose |
 | --- | --- |
-| Solution finder | Four questions recommend a package, with reasons and alternatives. |
-| Quote builder | Pick a package, set scope drivers, clarity, urgency and payment; get an itemised price range, a timeline, a share link and a printable summary. |
-| Pricing hub | Every package, how scope moves the number, and the guarantees behind it. |
-| Toolkit | ROI calculator, readiness assessment with a score and plan, and a technology radar. |
-| Insights | Articles with reading progress and a table of contents. |
-| Booking | Pick a slot in the business time zone and send a request; download a calendar file. |
-| Trust | Commitments, ownership, sign-off gates and FAQ. |
-| CRM console (`/crm`) | Dashboard, pipeline board, inbox, tasks, accounts and settings, stored in the browser, with import and export. |
-| Command palette | `Cmd/Ctrl+K` or `/` searches pages, packages, articles and actions. |
-| Skins | Four accent skins over the same neutral design tokens, light and dark. |
+| Capabilities | Explore workflow discovery, software integration, automation, platform work and adoption. |
+| Scope brief | Select role, situation, capability and platform IDs; create a shareable `b1.` brief or email draft. |
+| Opportunity sizer | Estimate how much team capacity is associated with a repeatable workflow using visitor inputs. |
+| Readiness and radar | Reflect on process, data, automation, people and technology choices. |
+| Work and insights | Review anonymized examples and practical AEC technology field notes. |
+| Contact and booking | Prepare an email draft; a selected call time remains a request until confirmed. |
 
-## How it works
+The site is intentionally static. Form flows prepare email drafts and do not claim to transmit,
+store or confirm a submission. Personal details and free-text notes are not encoded in brief links.
 
-JSON manifests dictate routes, features, pricing, the finder, scheduling and the CRM. Pure, unit-tested
-TypeScript modules in `source/src/engine/` execute them. React only renders. Changing the business
-(a price, a service, a route, a feature flag) means editing JSON; `npm run check:content` validates it
-before anything ships.
+## Development
 
-Read [docs/engine/ENGINE.md](docs/engine/ENGINE.md) first, then:
-
-- [docs/engine/PRICING.md](docs/engine/PRICING.md): the suggested pricing structure and why.
-- [docs/engine/CRM.md](docs/engine/CRM.md): the CRM model, lead scoring and how to run it for real.
-
-## Quick start
-
-Requires Node 22.12 or newer (CI uses 24).
+Requires Node.js 22.12 or newer.
 
 ```bash
 cd source
 npm ci
-npm run dev        # http://localhost:5173
-npm run verify     # content check, contrast, types, lint, tests, build, static emission
+npm run dev
+npm run verify
 ```
 
-Tests live in `tests/unit` and run through the Vitest config in `source/`.
+The build validates the content, checks theme contrast and types, runs unit tests, builds the SPA,
+emits route-specific static shells and scans the complete public artifact for commercial terms.
+Tests are in `tests/unit/`.
 
-## Layout
+Read [QUICKSTART.md](QUICKSTART.md) for editing and local validation steps, and
+[docs/engine/ENGINE.md](docs/engine/ENGINE.md) for the current architecture.
 
-```
-source/
-  src/content/    JSON content and manifests, Zod schemas, cross-file validation
-  src/engine/     pricing, recommend, scheduling, leads, crm, routing, runtime, static emission
-  src/pages/      one component per page id
-  src/components/ shared UI and feature components
-  scripts/        content check, contrast check, static emission
-tests/unit/       engine and emitter tests
-docs/engine/      engine, pricing and CRM documentation
-docs/plan/        original planning documents
-docs/tasks/       working plan, lessons and review notes
-.github/workflows/deploy.yml   verify, build and publish to GitHub Pages
-```
+## Repository boundary
+
+This repository contains only the public website and its public documentation. The deployment
+workflow publishes `source/dist`; internal operating material must remain outside this worktree
+and must never be copied into the site build.
 
 ## Deployment
 
-Pushes to `main` run `npm run verify` and publish `source/dist` to the `gh-pages` branch. For this
-repository name, GitHub Pages serves the site at `https://sukbuk.github.io/website/`. The build
-uses that project path for assets, client-side routes, canonical URLs and the web manifest, and
-writes one HTML file per route, a 404 fallback, `sitemap.xml`, `robots.txt` and `llms.txt`.
+The GitHub Actions workflow validates changes on pull requests to `main` and publishes `source/dist`
+on pushes to `main`. This repository's project site uses the `/website/` base path.
 
-## Before using this as a real business site
-
-This is a proof of concept. Prices, the capacity date, response-time promise and availability are
-placeholders, and the seed CRM data is fictional. [docs/engine/ENGINE.md](docs/engine/ENGINE.md) lists
-each one and describes how to connect real lead delivery.
+Deployment and brand, employment, and client-permission clearances are separate launch decisions.

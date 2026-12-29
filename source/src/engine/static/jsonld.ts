@@ -1,5 +1,4 @@
 import { content } from '../../content';
-import type { PricingPackage } from '../../content';
 import { pageMeta } from '../routing/meta';
 import type { PageMeta } from '../routing/meta';
 
@@ -9,7 +8,7 @@ type Node = Record<string, unknown>;
 const SCHEMA = 'https://schema.org';
 
 const absolute = (c: Content, path: string): string => {
-  const siteUrl = new URL(c.site.seo.url);
+  const siteUrl = new URL(c.brand.domain);
   const basePath = siteUrl.pathname.replace(/\/+$/, '');
   const routePath = path === '/' ? '/' : `/${path.replace(/^\/+/, '')}`;
   return new URL(`${basePath}${routePath}`, siteUrl.origin).toString();
@@ -22,7 +21,7 @@ function business(c: Content): Node {
     '@context': SCHEMA,
     '@type': 'ProfessionalService',
     '@id': businessId(c),
-    name: site.name,
+    name: c.brand.name,
     url: absolute(c, '/'),
     description: site.seo.description,
     email: site.email,
@@ -32,31 +31,7 @@ function business(c: Content): Node {
   };
 }
 
-/** The smallest price a package is quoted from, or undefined when it is quoted individually. */
-function startingPrice(pkg: PricingPackage): number | undefined {
-  if (pkg.kind === 'fixed') return pkg.price;
-  if (pkg.kind === 'scoped') return pkg.base;
-  if (pkg.kind === 'subscription') return pkg.monthly;
-  return undefined;
-}
-
-/** Prices appear in structured data only once the pricing file says they are approved. */
-function offer(c: Content, pkg: PricingPackage): Node {
-  const price = c.pricing.status === 'approved' ? startingPrice(pkg) : undefined;
-  return {
-    '@type': 'Offer',
-    itemOffered: { '@type': 'Service', name: pkg.label, description: pkg.summary },
-    ...(price !== undefined && {
-      priceSpecification: {
-        '@type': 'PriceSpecification',
-        priceCurrency: c.pricing.currency,
-        [pkg.kind === 'fixed' ? 'price' : 'minPrice']: price,
-      },
-    }),
-  };
-}
-
-function service(c: Content, name: string, description: string, url: string, packages: readonly PricingPackage[]): Node {
+function service(c: Content, name: string, description: string, url: string): Node {
   return {
     '@context': SCHEMA,
     '@type': 'Service',
@@ -64,15 +39,12 @@ function service(c: Content, name: string, description: string, url: string, pac
     description,
     url,
     provider: { '@id': businessId(c) },
-    ...(packages.length > 0 && {
-      hasOfferCatalog: { '@type': 'OfferCatalog', name, itemListElement: packages.map((p) => offer(c, p)) },
-    }),
   };
 }
 
 /** Home, then every ancestor path that is itself a page, then this page. */
 function breadcrumbs(c: Content, meta: PageMeta): Node | null {
-  const basePath = new URL(c.site.seo.url).pathname.replace(/\/+$/, '');
+  const basePath = new URL(c.brand.domain).pathname.replace(/\/+$/, '');
   const pathname = new URL(meta.canonical).pathname.slice(basePath.length).replace(/\/$/, '');
   if (!pathname) return null;
   const segments = pathname.split('/').filter(Boolean);
@@ -91,27 +63,24 @@ function breadcrumbs(c: Content, meta: PageMeta): Node | null {
 }
 
 /**
- * Structured data for one URL. Every node describes something visible on that page, and prices
- * are left out until `pricing.status` is "approved", so search results never advertise a number
- * the business has not committed to.
+ * Structured data for one URL. Nodes describe only public capabilities and visible page content.
  */
 export function jsonLdFor(meta: PageMeta, c: Content = content): Node[] {
   const nodes: Node[] = [business(c)];
   const page = meta.route?.page;
 
   if (page === 'home') {
-    nodes.push({ '@context': SCHEMA, '@type': 'WebSite', name: c.site.name, url: absolute(c, '/'), publisher: { '@id': businessId(c) } });
+    nodes.push({ '@context': SCHEMA, '@type': 'WebSite', name: c.brand.name, url: absolute(c, '/'), publisher: { '@id': businessId(c) } });
   }
 
   if (page === 'track') {
     const track = c.trackById(meta.params.track);
-    if (track) nodes.push(service(c, track.label, track.summary, meta.canonical, c.packagesForTrack(track.id)));
+    if (track) nodes.push(service(c, track.label, track.summary, meta.canonical));
   }
 
   if (page === 'practice') {
     const practice = c.practice(meta.params.practice as 'consulting' | 'coaching');
-    const packages = c.tracksFor(practice.id).flatMap((t) => c.packagesForTrack(t.id));
-    nodes.push(service(c, practice.label, practice.summary, meta.canonical, packages));
+    nodes.push(service(c, practice.label, practice.summary, meta.canonical));
   }
 
   if (page === 'article') {

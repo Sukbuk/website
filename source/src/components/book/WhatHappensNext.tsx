@@ -1,5 +1,4 @@
 import { content } from '../../content';
-import { formatDate } from '../../engine/pricing';
 import { CapacityBadge } from '../CapacityBadge';
 import { Icon } from '../Icon';
 import { Panel } from '../Panel';
@@ -12,7 +11,6 @@ const STEPS = [
 /** The honest sequence after submitting, plus availability and the email alternative. */
 export function WhatHappensNext() {
   const { responseTime } = content.engine.leads;
-  const { nextStart } = content.engine.capacity;
   const phases = content.process.phases.map((p) => p.label);
 
   return (
@@ -58,10 +56,6 @@ export function WhatHappensNext() {
 
       <Panel as="section" tone="alt" aria-label="Availability and contact" className="space-y-4">
         <CapacityBadge />
-        <p className="text-sm text-ink-muted">
-          Discovery calls can be booked before the project start date of{' '}
-          <span className="font-mono text-ink">{formatDate(nextStart)}</span>.
-        </p>
         <p className="flex items-start gap-2 border-t border-rule pt-4 text-sm">
           <Icon name="mail" size={16} className="mt-0.5 shrink-0 text-accent-ink" />
           <span>

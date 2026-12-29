@@ -1,10 +1,9 @@
 import { content } from '../../content';
 import { features } from '../../engine/react/instances';
 import { Button } from '../Button';
-import { CapacityBadge } from '../CapacityBadge';
 
-/** Closing call to action shared by every page: price it yourself, or talk to a person. */
-export function CtaBand({ title = 'Scope it, price it, book it', lede }: { title?: string; lede?: string }) {
+/** Closing call to action shared by every page: describe the workflow or start a conversation. */
+export function CtaBand({ title = 'Start with the workflow, not the tool', lede }: { title?: string; lede?: string }) {
   const { nav } = content.engine;
   return (
     <section aria-labelledby="cta-heading" className="border-t border-rule bg-panel">
@@ -12,18 +11,14 @@ export function CtaBand({ title = 'Scope it, price it, book it', lede }: { title
         <div className="max-w-2xl">
           <h2 id="cta-heading">{title}</h2>
           <p className="mt-3 text-ink-muted">
-            {lede ?? 'See an itemised price and timeline in a few minutes, or book a call with the person who will do the work. No sales process either way.'}
+            {lede ?? 'Describe where work gets stuck. We can shape a useful next step around your context, constraints and existing tools.'}
           </p>
-          <CapacityBadge className="mt-4" />
         </div>
         <div className="flex flex-wrap gap-3">
-          {features.quote && (
-            <Button to={nav.cta.to} size="lg" iconRight="arrow-right">{nav.cta.label}</Button>
-          )}
+          <Button to={nav.cta.to} size="lg" iconRight="arrow-right">{nav.cta.label}</Button>
           {features.booking && (
             <Button to={nav.secondaryCta.to} variant="secondary" size="lg" icon="calendar">{nav.secondaryCta.label}</Button>
           )}
-          {!features.quote && !features.booking && <Button to="/contact" size="lg" iconRight="arrow-right">Contact</Button>}
         </div>
       </div>
     </section>

@@ -9,8 +9,8 @@ describe('path patterns', () => {
     expect(matchPath('/services/:track', '/services/build')?.params).toEqual({ track: 'build' });
     expect(matchPath('/services/:track', '/services/build/')?.params).toEqual({ track: 'build' });
     expect(matchPath('/services/:track', '/services')).toBeNull();
-    expect(matchPath('/crm/*', '/crm')).not.toBeNull();
-    expect(matchPath('/crm/*', '/crm/deals/d1')).not.toBeNull();
+    expect(matchPath('/scope/*', '/scope')).not.toBeNull();
+    expect(matchPath('/scope/*', '/scope/workflow')).not.toBeNull();
     expect(matchPath('/', '/')).not.toBeNull();
   });
 
@@ -25,8 +25,8 @@ describe('path patterns', () => {
   });
 
   it('ranks static paths above parameterised ones', () => {
-    expect(specificity('/pricing')).toBeGreaterThan(specificity('/:practice'));
-    expect(specificity('/toolkit/roi-calculator')).toBeGreaterThan(specificity('/toolkit'));
+    expect(specificity('/scope')).toBeGreaterThan(specificity('/:practice'));
+    expect(specificity('/toolkit/opportunity-sizer')).toBeGreaterThan(specificity('/toolkit'));
   });
 });
 
@@ -34,7 +34,7 @@ describe('route table', () => {
   const routes = enabledRoutes(engine.routes, engine.features);
 
   it('resolves a static route before the practice catch-all', () => {
-    expect(resolveUrl('/pricing', routes, collections)?.route.page).toBe('pricing');
+    expect(resolveUrl('/scope', routes, collections)?.route.page).toBe('scope');
     expect(resolveUrl('/consulting', routes, collections)?.params).toEqual({ practice: 'consulting' });
   });
 
@@ -45,8 +45,8 @@ describe('route table', () => {
   });
 
   it('drops routes whose feature flag is off', () => {
-    const off = enabledRoutes(engine.routes, { ...engine.features, pricing: false });
-    expect(off.some((r) => r.page === 'pricing')).toBe(false);
+    const off = enabledRoutes(engine.routes, { ...engine.features, opportunity: false });
+    expect(off.some((r) => r.page === 'opportunity')).toBe(false);
     expect(off.some((r) => r.page === 'home')).toBe(true);
   });
 

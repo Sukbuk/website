@@ -1,104 +1,77 @@
 [
   {
-    "id": "amazon-ev-chargers",
+    "id": "data-center-planning",
     "tracks": ["build"],
-    "title": "Amazon EV chargers hyper scaling",
-    "subtitle": "Custom Revit solution for data center infrastructure",
-    "company": "Amazon / AWS",
-    "date": "2026-05",
+    "title": "Data-center infrastructure planning",
+    "subtitle": "Revit workflow automation for distributed project teams",
+    "company": "Large infrastructure operator",
+    "clientNamePermitted": false,
+    "date": "Recent work",
     "practice": "consulting",
-    "challenge": "Amazon's data center hyper-scaling initiative required designing and placing EV chargers at scale. The manual process was time-consuming and error-prone.",
-    "solution": "Developed a custom Revit add-in that automates the design process end-to-end within Revit.",
-    "outcome": "Automation reduced design time by 80%, enabled scaling to 100+ locations.",
-    "impact": "80% time reduction, 100+ locations, Phase 1 of ongoing engagement",
-    "technologies": [
-      "Revit API",
-      "C#",
-      ".NET Framework",
-      "Revit Add-in Development"
-    ],
+    "challenge": "A large infrastructure team needed a more consistent way to plan repeated site elements across projects.",
+    "solution": "Built a Revit add-in to automate placement, calculations and annotated documentation.",
+    "outcome": "The team reduced repetitive design work and improved consistency across locations.",
+    "impact": "A repeatable design workflow that supports distributed delivery",
+    "technologies": ["Revit API", "C#", ".NET", "Revit add-in development"],
     "highlights": [
-      "Automated parking lot design and charger placement",
-      "Integrated circuiting calculations",
-      "Auto-generated annotated sheets",
-      "Phase 1 of ongoing multi-year engagement"
+      "Automated repeated layout tasks",
+      "Applied project rules consistently",
+      "Generated coordinated documentation",
+      "Kept the workflow inside the team's authoring environment"
     ],
     "industry": "Data center infrastructure",
-    "platform": [
-      "Revit"
-    ],
+    "platform": ["Revit"],
     "engagement": "Client delivery",
-    "metric": {
-      "value": "80%",
-      "label": "Less design time"
-    }
+    "metric": { "value": "Automated", "label": "Repeated planning steps" }
   },
   {
-    "id": "spx-flow-cpo",
+    "id": "industrial-configurator",
     "tracks": ["build"],
-    "title": "E-Sales CPQ: PoC to production",
-    "subtitle": "APS-powered 3D model configurator",
-    "company": "SPX Flow",
-    "date": "2023-09",
+    "title": "Industrial equipment configurator",
+    "subtitle": "From product concept to a connected digital workflow",
+    "company": "Industrial equipment manufacturer",
+    "clientNamePermitted": false,
+    "date": "Earlier work",
     "practice": "consulting",
-    "challenge": "SPX Flow lacked a modern, scalable way for distributors to configure products and generate quotes.",
-    "solution": "Architected and delivered a web-based 3D configurator powered by Autodesk APS.",
-    "outcome": "Solution deployed to production, adopted by distributors for streamlined configuration.",
-    "impact": "Real-time quote generation, multiple distributor adoption",
-    "technologies": [
-      "Autodesk APS",
-      "3D Viewer",
-      "JavaScript/React",
-      "Node.js"
-    ],
+    "challenge": "An industrial manufacturer needed a clearer digital way for channel teams to configure complex products.",
+    "solution": "Designed a web configurator that connected interactive product models to business systems.",
+    "outcome": "The configurator moved from proof of concept into production use by distributor teams.",
+    "impact": "A connected product-selection workflow for channel teams",
+    "technologies": ["Autodesk Platform Services", "3D viewer", "JavaScript", "Node.js"],
     "highlights": [
-      "3D model configurator interface",
-      "Real-time pricing integration",
+      "Interactive product model configuration",
+      "Connected product and business data",
       "ERP system connectivity",
-      "Multi-distributor support"
+      "Multi-distributor workflow support"
     ],
     "industry": "Manufacturing",
-    "platform": [
-      "Autodesk APS"
-    ],
+    "platform": ["Autodesk APS"],
     "engagement": "Client delivery",
-    "metric": {
-      "value": "Live",
-      "label": "In production with distributors"
-    }
+    "metric": { "value": "Production", "label": "Adopted digital workflow" }
   },
   {
-    "id": "asc-tools-revit",
+    "id": "revit-workflow-tools",
     "tracks": ["build"],
-    "title": "ASC Tools for Revit",
-    "subtitle": "In-house BIM content and workflow acceleration",
-    "company": "ASC Engineered Solutions",
-    "date": "2018-2022",
+    "title": "Reusable Revit workflow tools",
+    "subtitle": "BIM content and workflow acceleration",
+    "company": "Building-products manufacturer",
+    "clientNamePermitted": false,
+    "date": "Earlier work",
     "practice": "consulting",
-    "challenge": "Design teams spent significant time on repetitive BIM tasks without standardization.",
-    "solution": "Created a suite of custom Revit add-ins and tools to automate workflows and enforce standards.",
-    "outcome": "Improved design efficiency by 40%, established ASC as a BIM solutions provider.",
-    "impact": "40% efficiency gain, new product line, revenue stream",
-    "technologies": [
-      "Revit API",
-      "C#",
-      ".NET",
-      "BIM Standards"
-    ],
+    "challenge": "Design teams repeated common BIM tasks without shared standards or reusable tools.",
+    "solution": "Created Revit add-ins and content practices that supported more consistent workflows.",
+    "outcome": "The team established reusable BIM tools and a stronger foundation for ongoing improvement.",
+    "impact": "Reusable automation and content practices",
+    "technologies": ["Revit API", "C#", ".NET", "BIM standards"],
     "highlights": [
-      "Custom Revit add-ins for automation",
+      "Revit add-ins for recurring workflows",
       "BIM content libraries and standards",
-      "Training and support programs",
-      "Continuous product improvements"
+      "Team enablement and knowledge transfer",
+      "A path for continued product improvement"
     ],
     "industry": "Building products (AEC)",
-    "platform": [
-      "Revit"
-    ],
+    "platform": ["Revit"],
     "engagement": "In-house product",
-    "metric": {
-      "value": "40%",
-      "label": "Design efficiency gain"
-    }
+    "metric": { "value": "Reusable", "label": "BIM workflow tools" }
   }
 ]

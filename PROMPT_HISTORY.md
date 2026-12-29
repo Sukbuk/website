@@ -161,3 +161,15 @@ docs/plan/
 > instead of github.io, i chnged the folder project to "website", make sure all the references apply as well. I will redploy if needed.
 
 **Result**: Updated the project-site base path, generated URLs, tests, documentation and local Git remote to use the renamed `website` repository.
+
+---
+
+## Round 4 planning: price-free studio site and private business model
+
+**Date**: 2026-12-28
+
+**Prompt**:
+
+> Analyze the current state of the project and files. Let's take another look as a second opinion. The foundation is set and looks good, but we can do better. Let's improve the UI/UX, practicality, ingenuity and creativity. Also I don't want to include any pricing or costs on the site. Instead, lets create an internal interactive (html) pricing sheet based on service options, I like the initial concept let's harden it to formulate a business and GTM model. Customer facing info should still be capabilities, oppurtunities, nuances, and relatability. Cost, crm, pipeline, stragedy, etc, should be internal facing documents. This needs to be the foundation of a sevice based saas business, adjectent to autodesk and aec technology. Plan first, be thorough, think critically, ask questions, conduct research, consideroutlook, etc. Also give some recomendations on pilot business names that could headline this website and also be promoted via linkedin. Remember this website must remain static for the PoC, but have a robust engine to facilitate lead intake, active client service customizatifon, navigation, and user story telling.
+
+**Result**: Audited the site, researched the Autodesk ecosystem, market/GTM and names, collected decisions, and wrote the Round 4 plan. The user approved proceeding through the remaining phases. The public experience now centers capabilities, workflow briefs, opportunity sizing and price-free email-draft intake; commercial tooling and historical operating plans remain in the separate local studio. The home workflow illustration adapts to narrow screens, the engagement-brief selectors stay within their responsive layout, and a production-artifact guard scans the emitted site. The internal planning sheet now supports persona/ICP, channel, one-time versus recurring pipeline, productization hypotheses and versioned data migration. Public verification passed (150 tests, 25 route shells, 61 scanned files); studio verification passed (333 tests). No deployment or external brand, employment/IP or client clearance is claimed.

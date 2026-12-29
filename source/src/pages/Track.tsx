@@ -1,16 +1,13 @@
 import { Link, useParams } from 'react-router-dom';
 import { Button } from '../components/Button';
 import { Configurator } from '../components/Configurator';
-import { Disclosure } from '../components/Disclosure';
 import { Icon } from '../components/Icon';
-import { PackageCard } from '../components/PackageCard';
 import { Panel } from '../components/Panel';
 import { Reveal } from '../components/Reveal';
 import { CtaBand } from '../components/ui/CtaBand';
 import { PageHero, SectionHead } from '../components/ui/PageHero';
 import { IconTile } from '../components/ui/Stat';
 import { content } from '../content';
-import { features } from '../engine/react/instances';
 import NotFound from './NotFound';
 
 export default function TrackPage() {
@@ -18,27 +15,26 @@ export default function TrackPage() {
   const track = id ? content.trackById(id) : undefined;
   if (!track) return <NotFound />;
 
-  const services = content.servicesForTrack(track.id);
-  const packages = content.packagesForTrack(track.id);
+  const capabilities = content.servicesForTrack(track.id);
   const projects = content.projectsForTrack(track.id);
-  const siblings = content.tracksFor(track.practice).filter((t) => t.id !== track.id);
+  const siblings = content.tracksFor(track.practice).filter((item) => item.id !== track.id);
   const practice = content.practice(track.practice);
 
   return (
     <>
       <PageHero
-        eyebrow={`${practice.label} · ${track.billing}`}
+        eyebrow={`${practice.label} · Capability area`}
         title={track.label}
         lede={`${track.tagline}. ${track.summary}`}
         actions={
           <>
-            {features.quote && <Button to={`/quote?pkg=${packages[0]?.id ?? ''}`} size="lg" iconRight="arrow-right">Price this track</Button>}
-            {features.booking && <Button to="/book" variant="secondary" size="lg" icon="calendar">Book a call</Button>}
+            <Button to="/scope" size="lg" iconRight="arrow-right">Map a workflow</Button>
+            <Button to="/book" variant="secondary" size="lg" icon="calendar">Talk it through</Button>
           </>
         }
         aside={
           <Panel aria-label="Who this is for">
-            <p className="spec-label mb-3">Ideal when</p>
+            <p className="spec-label mb-3">Often useful when</p>
             <ul className="space-y-3 text-sm">
               {track.idealFor.map((line) => (
                 <li key={line} className="flex items-start gap-2.5">
@@ -51,75 +47,79 @@ export default function TrackPage() {
         }
       />
 
-      <section aria-labelledby="packages-heading" className="container-base py-14 md:py-16">
+      <section aria-labelledby="capabilities-heading" className="container-base py-14 md:py-16">
         <SectionHead
-          id="packages-heading"
-          eyebrow="Packages"
-          title={`Ways to buy ${track.label.toLowerCase()}`}
-          lede="Prices are the defaults. The quote builder adjusts them for your scope and shows exactly why."
+          id="capabilities-heading"
+          eyebrow="Capabilities"
+          title="What this can make possible"
+          lede="These are starting points for a conversation, not prescriptive packages. The best fit depends on workflow, systems, data boundaries and who will own the result."
         />
-        <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {packages.map((p, i) => (
-            <li key={p.id}>
-              <PackageCard pkg={p} featured={packages.length > 2 && i === Math.floor(packages.length / 2)} />
+        <ul className="space-y-5">
+          {capabilities.map((capability) => (
+            <li key={capability.id}>
+              <Panel className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,0.65fr)]">
+                <div>
+                  <p className="spec-label">{capability.personas.slice(0, 2).join(' · ')}</p>
+                  <h3 className="mt-2 text-2xl">{capability.name}</h3>
+                  <p className="mt-3 text-ink-muted">{capability.summary}</p>
+                  <div className="mt-5">
+                    <p className="spec-label">Possible opportunity</p>
+                    <p className="mt-1">{capability.opportunity}</p>
+                  </div>
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {capability.platforms.map((platform) => (
+                      <span key={platform} className="rounded-sm border border-rule px-2.5 py-1 text-xs text-ink-muted">{platform}</span>
+                    ))}
+                  </div>
+                </div>
+                <div className="space-y-5 border-t border-rule pt-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+                  <div>
+                    <p className="spec-label">You might recognize</p>
+                    <ul className="mt-2 space-y-2 text-sm text-ink-muted">
+                      {capability.recognize.map((line) => <li key={line}>{line}</li>)}
+                    </ul>
+                  </div>
+                  <div>
+                    <p className="spec-label">Important nuance</p>
+                    <ul className="mt-2 space-y-2 text-sm text-ink-muted">
+                      {capability.nuances.map((line) => <li key={line}>{line}</li>)}
+                    </ul>
+                  </div>
+                  <Button to="/scope" variant="secondary" iconRight="arrow-right">Include in a brief</Button>
+                </div>
+              </Panel>
             </li>
           ))}
         </ul>
       </section>
 
-      <section aria-labelledby="included-heading" className="border-y border-rule bg-panel">
-        <div className="container-base py-14 md:py-16">
-          <SectionHead id="included-heading" eyebrow="What is included" title="The work behind each package" />
-          <Panel className="divide-y divide-rule p-0">
-            {services.map((s, i) => (
-              <Disclosure key={s.id} title={s.name} meta={`${s.includes.length} items`} defaultOpen={i === 0}>
-                <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-                  <div>
-                    <p className="text-ink-muted">{s.summary}</p>
-                    <p className="mt-4 flex items-start gap-2.5 text-sm">
-                      <IconTile name="target" className="size-8" />
-                      <span><span className="spec-label mr-2">Outcome</span>{s.outcome}</span>
-                    </p>
-                  </div>
-                  <ul className="space-y-2 text-sm">
-                    {s.includes.map((line) => (
-                      <li key={line} className="flex items-start gap-2.5">
-                        <Icon name="check" className="mt-1 shrink-0 text-accent-ink" />
-                        {line}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Disclosure>
-            ))}
-          </Panel>
-        </div>
-      </section>
-
       {projects.length > 0 && (
-        <section aria-labelledby="work-heading" className="container-base py-14 md:py-16">
-          <SectionHead id="work-heading" eyebrow="Proof" title="Related work" />
-          <Reveal>
-            <Configurator projects={projects} />
-          </Reveal>
+        <section aria-labelledby="work-heading" className="border-y border-rule bg-panel">
+          <div className="container-base py-14 md:py-16">
+            <SectionHead
+              id="work-heading"
+              eyebrow="Related work"
+              title="How similar patterns have been approached"
+              lede="Examples are generalized unless the relevant organization has approved being named."
+            />
+            <Reveal><Configurator projects={projects} /></Reveal>
+          </div>
         </section>
       )}
 
       {siblings.length > 0 && (
-        <section aria-labelledby="other-heading" className="container-base pb-14 md:pb-16">
-          <SectionHead id="other-heading" eyebrow={practice.label} title="Other ways to work together" />
-          <ul className="flex flex-wrap gap-3">
-            {siblings.map((t) => (
-              <li key={t.id}>
-                <Link
-                  to={`/services/${t.id}`}
-                  className="inline-flex min-h-11 items-center gap-3 rounded-sm border border-rule-strong px-4 py-2 transition-colors duration-300 ease-standard hover:border-accent hover:bg-panel-alt"
-                >
-                  <IconTile name={t.icon} className="size-8" />
+        <section aria-labelledby="other-heading" className="container-base py-14 md:py-16">
+          <SectionHead id="other-heading" eyebrow={practice.label} title="Related capability areas" />
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {siblings.map((item) => (
+              <li key={item.id}>
+                <Link to={`/services/${item.id}`} className="flex h-full items-center gap-3 rounded-sm border border-rule p-4 no-underline hover:border-accent hover:bg-panel-alt">
+                  <IconTile name={item.icon} className="size-10" />
                   <span>
-                    <span className="block font-semibold">{t.label}</span>
-                    <span className="block text-xs text-ink-muted">{t.billing}</span>
+                    <span className="block font-semibold text-ink">{item.label}</span>
+                    <span className="block text-sm text-ink-muted">{item.tagline}</span>
                   </span>
+                  <Icon name="arrow-right" className="ml-auto text-accent-ink" />
                 </Link>
               </li>
             ))}

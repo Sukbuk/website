@@ -24,22 +24,20 @@ const routeCopy = (page: string) => content.engine.routes.find((r) => r.page ===
 export function toolkitTools(): Tool[] {
   const readinessMinutes = estimateMinutes(content.assessment.questions.length);
   const finderMinutes = Math.max(1, Math.round((content.finder.questions.length * 15) / 60));
-  const roi = routeCopy('roi');
+  const opportunity = routeCopy('opportunity');
   const readiness = routeCopy('readiness');
   const radar = routeCopy('radar');
-  const quote = routeCopy('quote');
 
   return [
     {
-      id: 'roi',
-      to: '/toolkit/roi-calculator',
-      icon: 'calculator',
-      title: roi?.title ?? 'ROI calculator',
-      pitch: roi?.description ?? '',
-      outcome: 'A payback estimate from your own numbers',
-      minutes: 2,
-      signal: 'roi-calculated',
-      enabled: features.roi,
+      id: 'opportunity',
+      to: '/toolkit/opportunity-sizer',
+      icon: 'trending-up',
+      title: opportunity?.title ?? 'Opportunity sizer',
+      pitch: opportunity?.description ?? '',
+      outcome: 'A transparent view of capacity tied to repeat work',
+      minutes: 3,
+      enabled: features.opportunity,
     },
     {
       id: 'readiness',
@@ -63,23 +61,12 @@ export function toolkitTools(): Tool[] {
       enabled: features.radar,
     },
     {
-      id: 'quote',
-      to: '/quote',
-      icon: 'receipt',
-      title: quote?.title ?? 'Instant quote',
-      pitch: quote?.description ?? '',
-      outcome: 'A price range, timeline and launch date',
-      minutes: 3,
-      signal: 'quote-built',
-      enabled: features.quote,
-    },
-    {
       id: 'finder',
       to: '/#find',
       icon: 'compass',
-      title: 'Solution finder',
-      pitch: 'Answer a few questions about your situation and see which packages fit, ranked, with the reasons.',
-      outcome: 'A ranked shortlist of packages',
+      title: 'Workflow opportunity finder',
+      pitch: 'Answer practical questions about your situation and explore capability areas that may fit.',
+      outcome: 'A shortlist of directions to explore',
       minutes: finderMinutes,
       signal: 'finder-used',
       enabled: true,

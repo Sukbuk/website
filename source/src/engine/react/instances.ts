@@ -17,7 +17,7 @@ const MANIFEST_FEATURES = content.engine.features as FeatureMap;
 const OVERRIDE_KEY = 'sk:feature-overrides';
 
 /**
- * Feature flags for this session. URL overrides (`?off=crm`) are remembered for the tab, so they
+ * Feature flags for this session. URL overrides (`?off=toolkit`) are remembered for the tab, so they
  * survive in-app navigation, and `?reset=1` clears them.
  */
 function bootFeatures(): FeatureMap {
@@ -67,13 +67,13 @@ export function setSkin(id: string) {
 
 /** Called once on boot from main.tsx. */
 export function bootRuntime() {
-  const skin = features.skins ? resolveSkin(prefsStore.get().skin, SKINS, DEFAULT_SKIN) : DEFAULT_SKIN;
+  const skin = resolveSkin(prefsStore.get().skin, SKINS, DEFAULT_SKIN);
   applySkin(document.documentElement, skin, DEFAULT_SKIN);
   behaviorStore.update((b) => registerVisit(b, new Date()));
   // Another tab changed preferences or behaviour: pick it up.
   window.addEventListener('storage', (e) => {
     if (e.key === behaviorStore.key) behaviorStore.reload();
-    if (e.key === prefsStore.key && features.skins) {
+    if (e.key === prefsStore.key) {
       prefsStore.reload();
       applySkin(document.documentElement, prefsStore.get().skin, DEFAULT_SKIN);
     }

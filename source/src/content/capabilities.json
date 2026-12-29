@@ -1,0 +1,171 @@
+{
+  "tracks": [
+    {
+      "id": "advise",
+      "practice": "consulting",
+      "label": "Discover",
+      "tagline": "Find the right problem before choosing a tool",
+      "summary": "Make complex workflow and technology decisions with a shared view of constraints, options and trade-offs.",
+      "icon": "compass",
+      "idealFor": ["An idea with important unknowns", "A system nobody fully trusts", "A decision that needs an independent perspective"]
+    },
+    {
+      "id": "build",
+      "practice": "consulting",
+      "label": "Connect and automate",
+      "tagline": "Make information move with the work",
+      "summary": "Build integrations, automation and software around the way AEC teams actually deliver.",
+      "icon": "workflow",
+      "idealFor": ["Repeated manual hand-offs", "Disconnected project information", "A prototype that needs a path to production"]
+    },
+    {
+      "id": "run",
+      "practice": "consulting",
+      "label": "Steward",
+      "tagline": "Keep important tools dependable",
+      "summary": "Improve observability, maintainability and ownership of software that teams rely on.",
+      "icon": "shield-check",
+      "idealFor": ["A useful system without a clear owner", "Recurring operational risk", "A backlog of small but important improvements"]
+    },
+    {
+      "id": "embed",
+      "practice": "consulting",
+      "label": "Strengthen teams",
+      "tagline": "Bring technical direction closer to delivery",
+      "summary": "Support technical decisions, engineering habits and knowledge transfer inside a delivery team.",
+      "icon": "users",
+      "idealFor": ["A team facing difficult technical decisions", "A delivery group carrying too much key-person risk", "Leaders who need an independent sounding board"]
+    },
+    {
+      "id": "enable",
+      "practice": "coaching",
+      "label": "Enable",
+      "tagline": "Turn available tools into useful habits",
+      "summary": "Help teams adopt practical workflows, platform capabilities and shared standards.",
+      "icon": "graduation-cap",
+      "idealFor": ["Tools that are underused", "Workarounds that have become normal", "New capabilities that need a clear owner"]
+    }
+  ],
+  "services": [
+    {
+      "id": "discovery-sprint",
+      "track": "advise",
+      "name": "Workflow discovery",
+      "summary": "Explore a workflow or product idea, surface constraints and make the next decision easier.",
+      "outcome": "A decision brief with options, dependencies, risks and a practical path forward.",
+      "includes": ["Stakeholder perspectives", "Current-state workflow map", "Solution options and trade-offs", "Risk and dependency review"],
+      "whenItMatters": ["A promising idea has too many unknowns", "Stakeholders disagree on what to solve first"],
+      "opportunity": "Make a better-informed decision before committing a team to a direction.",
+      "nuances": ["The best answer may be to narrow the problem or reuse an existing capability."],
+      "recognize": ["The request starts with a tool or feature, but the underlying workflow is still unclear."],
+      "platforms": ["Revit", "Autodesk Platform Services", "Autodesk Forma"],
+      "personas": ["Design-technology lead", "Practice leader", "Owner digital team"],
+      "proofRefs": []
+    },
+    {
+      "id": "architecture-review",
+      "track": "advise",
+      "name": "Architecture and workflow review",
+      "summary": "Take an independent look at an existing system: what is solid, what is risky and what deserves attention.",
+      "outcome": "A prioritized view of risks, maintainability and options for what to address next.",
+      "includes": ["Code and dependency review", "Infrastructure and security context", "Technology options", "Readout for technical and business stakeholders"],
+      "whenItMatters": ["A system is fragile or difficult to change", "A team has inherited software without clear ownership"],
+      "opportunity": "Replace assumptions with a shared, evidence-based view of the system.",
+      "nuances": ["A review can identify options, but implementation depends on access, context and owner decisions."],
+      "recognize": ["Small changes feel risky, or the same defects keep resurfacing."],
+      "platforms": ["Revit", "Autodesk Platform Services", "Web applications"],
+      "personas": ["IT or platform owner", "VDC lead", "Software team"],
+      "proofRefs": []
+    },
+    {
+      "id": "automation-integration",
+      "track": "build",
+      "name": "AEC automation and integration",
+      "summary": "Connect systems and remove repetitive work across design, project delivery and business operations.",
+      "outcome": "More reliable hand-offs, with exceptions and ownership made visible.",
+      "includes": ["Revit API automation and add-ins", "Autodesk Platform Services integration", "ERP, CRM and PLM connections", "Monitoring and operational handover"],
+      "whenItMatters": ["People re-enter the same information across systems", "A hand-off depends on one person's manual checklist"],
+      "opportunity": "Connect data and reduce repeat work while making failures visible.",
+      "nuances": ["The hard part is often agreeing which system owns each field and how exceptions are handled."],
+      "recognize": ["Copy-and-paste bridges important tools, or teams reconcile conflicting records."],
+      "platforms": ["Revit", "Autodesk Platform Services", "ERP", "CRM", "PLM"],
+      "personas": ["VDC lead", "IT or integration owner", "Building-product manufacturer"],
+      "proofRefs": ["data-center-planning", "industrial-configurator", "revit-workflow-tools"]
+    },
+    {
+      "id": "custom-platform",
+      "track": "build",
+      "name": "Workflow products and platforms",
+      "summary": "Design and build software around connected workflows, data and the people who operate them.",
+      "outcome": "A usable product foundation with clear ownership and room to evolve.",
+      "includes": ["Product and architecture design", "Web applications and APIs", "Identity and data boundaries", "Testing, deployment and handover"],
+      "whenItMatters": ["Several connected workflows need a coherent home", "A one-off tool is becoming a shared business system"],
+      "opportunity": "Create a dependable foundation that can evolve with the organization.",
+      "nuances": ["A platform is a product with ongoing ownership; boundaries and data governance matter as much as features."],
+      "recognize": ["Separate tools are growing into overlapping systems with unclear ownership."],
+      "platforms": ["Autodesk Platform Services", "Web applications", "Cloud platforms"],
+      "personas": ["Owner digital team", "IT leader", "Product manager"],
+      "proofRefs": ["industrial-configurator"]
+    },
+    {
+      "id": "care-plans",
+      "track": "run",
+      "name": "Software stewardship",
+      "summary": "Improve the health of important software through observability, maintenance and a visible improvement path.",
+      "outcome": "A system with clearer operational ownership and fewer avoidable surprises.",
+      "includes": ["Uptime and error monitoring", "Dependency and security maintenance", "Backup and restore practices", "A visible queue for fixes and improvements"],
+      "whenItMatters": ["A useful tool has no clear maintainer", "Small failures are accumulating into operational risk"],
+      "opportunity": "Keep important software observable, maintained and ready to improve.",
+      "nuances": ["Support needs explicit ownership, access and escalation paths; it cannot replace a product owner."],
+      "recognize": ["Updates are postponed because nobody knows what could break."],
+      "platforms": ["Revit", "Autodesk Platform Services", "Cloud platforms"],
+      "personas": ["IT or platform owner", "Practice operations", "Product owner"],
+      "proofRefs": []
+    },
+    {
+      "id": "team-augmentation",
+      "track": "embed",
+      "name": "Technical leadership and team enablement",
+      "summary": "Support technical decisions and stronger engineering habits while important work moves forward.",
+      "outcome": "A more confident team with reusable standards and shared context.",
+      "includes": ["Technical leadership and architecture", "Code review and quality practices", "Mentoring and knowledge transfer", "Stakeholder alignment"],
+      "whenItMatters": ["A team needs a senior technical perspective", "Delivery depends on a small number of overloaded people"],
+      "opportunity": "Build team confidence and capability alongside delivery.",
+      "nuances": ["The fit depends on decision access, team ownership and clear boundaries with existing roles."],
+      "recognize": ["Technical decisions repeatedly wait for one overloaded person."],
+      "platforms": ["Revit", "Autodesk Platform Services", "Cloud platforms"],
+      "personas": ["Engineering manager", "VDC leader", "Practice leader"],
+      "proofRefs": []
+    },
+    {
+      "id": "adoption-coaching",
+      "track": "enable",
+      "name": "AEC technology adoption",
+      "summary": "Help teams turn available tools and emerging capabilities into repeatable ways of working.",
+      "outcome": "A practical playbook the team understands and can own.",
+      "includes": ["Workflow and friction review", "Best-practice coaching", "Adoption maturity review", "Shared standards and ownership"],
+      "whenItMatters": ["People have tools but still rely on workarounds", "New workflows need to stick beyond a demonstration"],
+      "opportunity": "Help teams turn available capabilities into repeatable, owned ways of working.",
+      "nuances": ["Adoption is shaped by incentives, standards and support—not training alone."],
+      "recognize": ["A few experts carry the process while others avoid advanced capabilities."],
+      "platforms": ["Autodesk Forma", "Autodesk Platform Services", "Revit"],
+      "personas": ["Design-technology lead", "BIM/VDC manager", "Practice leader"],
+      "proofRefs": []
+    },
+    {
+      "id": "aps-automation-enablement",
+      "track": "enable",
+      "name": "Platform and automation enablement",
+      "summary": "Build practical platform fluency so teams can understand, operate and extend their own integrations.",
+      "outcome": "A team with clearer starting points and ownership for its automation work.",
+      "includes": ["Autodesk Platform Services concepts", "Connecting data across tools", "Identifying repeatable workflows", "Internal ownership and maintenance practices"],
+      "whenItMatters": ["Teams want to connect Autodesk data to their own applications", "Automation needs an internal owner"],
+      "opportunity": "Help teams build platform fluency and own their integrations.",
+      "nuances": ["Authentication, data rights, usage and support ownership must be designed with the workflow."],
+      "recognize": ["The team sees an API opportunity but is unsure where to start or how to operate it."],
+      "platforms": ["Autodesk Platform Services", "Revit"],
+      "personas": ["Developer", "IT or integration owner", "Design-technology lead"],
+      "proofRefs": []
+    }
+  ]
+}

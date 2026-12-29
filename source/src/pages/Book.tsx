@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
 import { m, useReducedMotion } from 'framer-motion';
 import { content } from '../content';
 import type { Booking } from '../engine/scheduling';
 import type { SlotView } from '../engine/scheduling/ui';
-import { features } from '../engine/react/instances';
 import { Button } from '../components/Button';
 import { CapacityBadge } from '../components/CapacityBadge';
 import { Panel } from '../components/Panel';
@@ -73,7 +71,6 @@ function NativeScheduler() {
     { label: 'Details', target: IDS.details },
     { label: 'Requested' },
   ];
-  const pkg = flow.pkgId ? content.packageById(flow.pkgId) : undefined;
   const { responseTime } = content.engine.leads;
 
   return (
@@ -166,7 +163,6 @@ function NativeScheduler() {
                         slot={slot}
                         visitorTz={flow.visitorTz}
                         businessTz={flow.businessTz}
-                        pkgId={flow.pkgId}
                         onSent={(result, booking) => setSent({ result, booking, meeting, view })}
                       />
                     </StepSection>
@@ -186,22 +182,9 @@ function NativeScheduler() {
                 view={sent?.view ?? view}
                 visitorTz={flow.visitorTz}
                 now={flow.now}
-                topic={pkg?.label}
               />
             </div>
             <WhatHappensNext />
-            {features.quote && (
-              <p className="text-sm text-ink-muted">
-                Want a price before you talk?{' '}
-                <Link
-                  to={pkg ? `/quote?pkg=${encodeURIComponent(pkg.id)}` : '/quote'}
-                  className="inline-flex min-h-11 items-center font-medium text-accent-ink underline underline-offset-2 sm:min-h-0"
-                >
-                  Build an instant quote
-                </Link>
-                .
-              </p>
-            )}
           </aside>
         </div>
       </div>

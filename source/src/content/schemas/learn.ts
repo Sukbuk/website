@@ -4,7 +4,7 @@ import { iconName, isoDate, nonEmpty, practiceIdSchema, slug } from './base';
 /**
  * Catalog and learning-content schemas: tracks and services (copy), the solution finder, the
  * readiness assessment, the delivery process, the technology radar, articles and trust commitments.
- * Prices are deliberately absent here; see pricing.ts.
+ * Public capability content stays in plain language and contains no commercial terms.
  */
 
 export const trackSchema = z.object({
@@ -14,8 +14,6 @@ export const trackSchema = z.object({
   tagline: nonEmpty,
   summary: nonEmpty,
   icon: iconName,
-  /** Plain-language billing model shown beside the track name. */
-  billing: nonEmpty,
   /** Who should start here; surfaced on the track page. */
   idealFor: z.array(nonEmpty).min(1),
 });
@@ -28,6 +26,13 @@ export const serviceSchema = z.object({
   /** One sentence naming the result the client walks away with. */
   outcome: nonEmpty,
   includes: z.array(nonEmpty).min(1),
+  whenItMatters: z.array(nonEmpty).min(1),
+  opportunity: nonEmpty,
+  nuances: z.array(nonEmpty).min(1),
+  recognize: z.array(nonEmpty).min(1),
+  platforms: z.array(nonEmpty).min(1),
+  personas: z.array(nonEmpty).min(1),
+  proofRefs: z.array(slug),
 });
 
 export const catalogSchema = z.object({
@@ -42,10 +47,8 @@ const finderOption = z.object({
   label: nonEmpty,
   hint: nonEmpty.optional(),
   icon: iconName.optional(),
-  /** Score added to each listed package id when this option is chosen. */
+  /** Score added to each listed capability id when this option is chosen. */
   weights: z.record(slug, z.number()).default({}),
-  /** Defaults this answer implies for the quote builder. */
-  sets: z.object({ clarity: slug.optional(), urgency: slug.optional() }).default({}),
 });
 
 export const finderSchema = z.object({
@@ -59,7 +62,7 @@ export const finderSchema = z.object({
       }),
     )
     .min(2),
-  /** Recommended when nothing has been answered yet, so the hero is never empty. */
+  /** Recommended when nothing has been answered yet, so the first useful direction is clear. */
   fallback: slug,
 });
 
@@ -83,7 +86,7 @@ export const assessmentSchema = z.object({
     .min(3),
   /** What to do next when this dimension is the weakest. */
   nextSteps: z.array(
-    z.object({ dimension: slug, packageId: slug, headline: nonEmpty, body: nonEmpty }),
+    z.object({ dimension: slug, capabilityId: slug, headline: nonEmpty, body: nonEmpty }),
   ),
 });
 
@@ -168,6 +171,7 @@ export const trustSchema = z.object({
 
 export type Track = z.infer<typeof trackSchema>;
 export type Service = z.infer<typeof serviceSchema>;
+export type Capability = Service;
 export type Catalog = z.infer<typeof catalogSchema>;
 export type Finder = z.infer<typeof finderSchema>;
 export type FinderQuestion = Finder['questions'][number];

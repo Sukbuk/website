@@ -2,9 +2,7 @@ import { useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { content } from '../content';
 import type { Article as ArticleData } from '../content/schema';
-import { adjacentArticles, articleHeadings, readingTimeLabel, relatedArticles } from '../engine/learn/ui';
-import { formatDate } from '../engine/pricing';
-import { features } from '../engine/react/instances';
+import { adjacentArticles, articleHeadings, formatArticleDate, readingTimeLabel, relatedArticles } from '../engine/learn/ui';
 import { Button } from '../components/Button';
 import { Chip } from '../components/Chip';
 import { Icon } from '../components/Icon';
@@ -49,7 +47,7 @@ function ArticleView({ article }: { article: ArticleData }) {
                 All insights
               </Link>
               <p className="flex flex-wrap items-center gap-x-3 font-mono text-sm text-ink-muted">
-                <time dateTime={article.date}>{formatDate(article.date)}</time>
+                <time dateTime={article.date}>{formatArticleDate(article.date)}</time>
                 <span aria-hidden>/</span>
                 <span>{readingTimeLabel(article.readingMinutes)}</span>
               </p>
@@ -80,17 +78,12 @@ function ArticleView({ article }: { article: ArticleData }) {
               {track ? `${track.label}: ${track.tagline}` : 'Want help applying this?'}
             </h2>
             <p className="mt-3 max-w-prose text-ink-muted">
-              {track ? track.summary : 'See what the work involves, what it costs and how long it takes, without a sales call.'}
+              {track ? track.summary : 'See the workflow and people involved, practical constraints, and what a useful next step could look like—without a sales call.'}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button to={track ? `/services/${track.id}` : '/services'} iconRight="arrow-right">
                 {track ? `See ${track.label}` : 'See the services'}
               </Button>
-              {features.quote && (
-                <Button to="/quote" variant="secondary" icon="receipt">
-                  Price a project
-                </Button>
-              )}
             </div>
           </Panel>
         </aside>

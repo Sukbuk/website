@@ -7,7 +7,7 @@ const isKey = (k: string): k is FeatureKey => (FEATURE_KEYS_RUNTIME as readonly 
 
 /**
  * Resolve feature flags: the manifest sets the defaults and the URL can override them
- * (`?off=crm,palette&on=skins`), which lets one build demonstrate every configuration of the template.
+ * (`?off=palette`), which lets one build demonstrate reduced navigation configurations.
  * Unknown keys are ignored.
  */
 export function resolveFeatures(base: FeatureMap, search: string): FeatureMap {
@@ -21,13 +21,12 @@ export function resolveFeatures(base: FeatureMap, search: string): FeatureMap {
   };
   apply('on', true);
   apply('off', false);
-  // Quote and toolkit sub-pages are meaningless without their parents.
+  // Toolkit sub-pages are meaningless without their parent.
   if (!next.toolkit) {
-    next.roi = false;
+    next.opportunity = false;
     next.readiness = false;
     next.radar = false;
   }
-  if (!next.pricing) next.quote = false;
   return next;
 }
 

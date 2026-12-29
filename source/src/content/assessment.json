@@ -91,40 +91,40 @@
         "Nobody in particular",
         "Whoever set it up, in their spare time",
         "A named person with limited time",
-        "A named owner with a budget and a roadmap"
+        "A named owner with a clear mandate and roadmap"
       ]
     }
   ],
   "levels": [
-    { "id": "starting", "label": "Starting", "min": 0, "summary": "There is a lot of easy value on the table. Small, focused changes will pay back quickly." },
-    { "id": "developing", "label": "Developing", "min": 30, "summary": "The foundations exist but are fragile. Making them consistent will unlock the next step." },
-    { "id": "established", "label": "Established", "min": 55, "summary": "Things work well. Targeted investment in your weakest area will compound." },
-    { "id": "optimising", "label": "Optimising", "min": 80, "summary": "You are ahead of most teams. The gains now come from measurement and new capabilities." }
+    { "id": "starting", "label": "Starting", "min": 0,     "summary": "There is useful improvement potential. Start by making the workflow visible and choosing one practical change." },
+    { "id": "developing", "label": "Developing", "min": 30,     "summary": "The foundations exist but are uneven. Making them consistent can unlock the next step." },
+    { "id": "established", "label": "Established", "min": 55,     "summary": "Things work well. Strengthening the weakest area can make the whole system more dependable." },
+    { "id": "optimising", "label": "Optimising", "min": 80,     "summary": "Your practices are mature. The next gains may come from measurement and thoughtful new capabilities." }
   ],
   "nextSteps": [
     {
       "dimension": "process",
-      "packageId": "adoption-sprint",
+      "capabilityId": "adoption-coaching",
       "headline": "Write down how good looks, then coach to it",
       "body": "An adoption sprint maps current workflows, agrees best practices and leaves you with a playbook the team owns."
     },
     {
       "dimension": "data",
-      "packageId": "discovery-sprint",
+      "capabilityId": "discovery-sprint",
       "headline": "Map the data before you connect it",
-      "body": "A discovery sprint traces how data moves today and produces a priced plan for connecting your systems."
+      "body": "Map how information moves today, then choose a practical path for connecting systems."
     },
     {
       "dimension": "automation",
-      "packageId": "automation-integration",
+      "capabilityId": "automation-integration",
       "headline": "Automate the highest-hour workflow first",
-      "body": "Start with the one repetitive process that costs the most hours and prove the return before widening scope."
+      "body": "Start with a repetitive process that creates visible friction, then learn from a contained improvement."
     },
     {
       "dimension": "people",
-      "packageId": "enablement-retainer",
+      "capabilityId": "team-augmentation",
       "headline": "Give the tools an owner and a coach",
-      "body": "An enablement retainer provides regular coaching and office hours so skills keep growing after rollout."
+      "body": "Give the workflow a clear owner and practical coaching so skills keep growing after rollout."
     }
   ]
 }

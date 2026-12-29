@@ -1,6 +1,6 @@
 // Validates src/content/*.json against the Zod schemas in src/content/schema*.ts and runs the
-// cross-file checks in validate.ts (references, icon names, route and nav resolution, skins,
-// CRM seed integrity). Loaded through Vite so module resolution matches the app exactly.
+// cross-file checks in validate.ts (references, icon names, route and nav resolution, skins).
+// Loaded through Vite so module resolution matches the app exactly.
 // `npm run build` runs this first, which is what lets index.ts skip runtime validation and keep
 // Zod out of the browser bundle.
 // Run: npm run check:content
@@ -14,9 +14,7 @@ try {
   row('experience', v.experience.length);
   row('projects', v.projects.length);
   row('tracks', `${v.catalog.tracks.length} (${v.catalog.tracks.map((t) => t.id).join(', ')})`);
-  row('services', v.catalog.services.length);
-  row('packages', `${v.pricing.packages.length} (pricing ${v.pricing.status})`);
-  row('add-ons', v.pricing.addOns.length);
+  row('capabilities', v.catalog.services.length);
   row('finder', `${v.finder.questions.length} questions`);
   row('assessment', `${v.assessment.questions.length} questions, ${v.assessment.dimensions.length} dimensions`);
   row('radar', `${v.radar.items.length} items`);
@@ -28,7 +26,6 @@ try {
   const enabled = Object.entries(v.engine.features).filter(([, on]) => on).map(([k]) => k);
   row('features', `${enabled.length}/${Object.keys(v.engine.features).length} on`);
   row('routes', v.engine.routes.length);
-  row('crm seed', `${v.crm.seed.deals.length} deals, ${v.crm.seed.accounts.length} accounts, ${v.crm.stages.length} stages`);
 } catch (err) {
   console.error(err instanceof Error ? err.message : err);
   process.exitCode = 1;

@@ -10,7 +10,7 @@ import { Icon, isIconName } from './Icon';
 
 const { nav } = content.engine;
 const PRIMARY = nav.primary.filter((item) => !item.feature || features[item.feature]);
-const CTA = !nav.cta.to || (nav.cta.to === '/quote' && !features.quote) ? { label: nav.secondaryCta.label, to: nav.secondaryCta.to } : nav.cta;
+const CTA = nav.cta;
 const IS_MAC = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
 
 const iconButton =
@@ -118,7 +118,7 @@ function TracksMenu({ item }: { item: (typeof PRIMARY)[number] }) {
           ))}
         </ul>
         <Link to={item.to} className="mt-1 flex items-center justify-between rounded-sm border-t border-rule px-3 pb-2 pt-3 text-sm font-semibold text-accent-ink no-underline">
-          All services and packages <Icon name="arrow-right" />
+          Explore capability areas <Icon name="arrow-right" />
         </Link>
       </div>
     </li>
@@ -159,7 +159,7 @@ export default function Navigation() {
       <div className="container-base flex h-14 items-center justify-between gap-6">
         <Link to="/" className="flex shrink-0 items-center gap-2.5 rounded-sm font-semibold tracking-tight text-ink no-underline">
           <span aria-hidden className="size-2.5 rounded-xs bg-accent" />
-          {content.site.name}
+          {content.brand.name}
         </Link>
 
         <nav aria-label="Primary" className="hidden h-full lg:block">

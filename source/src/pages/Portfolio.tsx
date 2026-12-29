@@ -18,7 +18,7 @@ export default function Portfolio() {
 
       <CtaBand
         title="Want a result like these?"
-        lede="Tell us the problem and get an itemised price and timeline, or talk it through with the person who would do the work."
+        lede="Share the workflow you want to improve and explore a practical next step with the person who would do the work."
       />
     </>
   );

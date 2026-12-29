@@ -26,7 +26,7 @@ describe('scoreReadiness with the site content', () => {
     const r = scoreReadiness(assessment, answerAll({ process: 3, data: 3, automation: 3, people: 3 }));
     expect([r.complete, r.overall, r.level.id]).toEqual([true, 100, 'optimising']);
     expect(r.weakest).toBe('process');
-    expect(r.nextStep?.packageId).toBe('adoption-sprint');
+    expect(r.nextStep?.capabilityId).toBe('adoption-coaching');
   });
 
   it('scores the least mature answers at 0 as complete, not empty', () => {
@@ -55,7 +55,7 @@ describe('scoreReadiness with the site content', () => {
     expect(r.weakest).toBe('automation');
     expect(r.dimensions.find((d) => d.id === 'automation')).toMatchObject({ score: 33, answered: 1, total: 2 });
     expect(r.dimensions.find((d) => d.id === 'process')).toMatchObject({ score: 0, answered: 0 });
-    expect(r.nextStep?.packageId).toBe('automation-integration');
+    expect(r.nextStep?.capabilityId).toBe('automation-integration');
   });
 
   it('rounds the mean of the option indexes', () => {
@@ -75,12 +75,12 @@ describe('scoreReadiness with the site content', () => {
     expect([r.answered, r.overall, r.weakest, r.nextStep]).toEqual([0, 0, null, null]);
   });
 
-  it('has a next step for every dimension, each naming a real package', () => {
-    const packageIds = new Set(content.packages.map((p) => p.id));
+  it('has a next step for every dimension, each naming a real capability', () => {
+    const capabilityIds = new Set(content.capabilities.map((capability) => capability.id));
     for (const dimension of assessment.dimensions) {
       const step = assessment.nextSteps.find((s) => s.dimension === dimension.id);
       expect(step, dimension.id).toBeDefined();
-      expect(packageIds.has(step!.packageId), step!.packageId).toBe(true);
+      expect(capabilityIds.has(step!.capabilityId), step!.capabilityId).toBe(true);
     }
   });
 });

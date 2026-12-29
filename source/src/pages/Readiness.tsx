@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { content } from '../content';
-import { decodeAnswers, encodeAnswers, estimateMinutes, firstUnanswered } from '../engine/learn/ui';
+import { decodeAnswers, encodeAnswers, firstUnanswered } from '../engine/learn/ui';
 import { track } from '../engine/react/instances';
 import { scoreReadiness } from '../engine/recommend';
 import { ReadinessFlow } from '../components/toolkit/ReadinessFlow';
@@ -58,14 +58,12 @@ export default function Readiness() {
     topRef.current?.scrollIntoView({ block: 'start', behavior: 'auto' });
   }, [showResults]);
 
-  const minutes = estimateMinutes(total);
-
   return (
     <>
       <PageHero
         eyebrow="Toolkit"
         title="Readiness assessment"
-        lede={`${total} short questions about how your team works today. About ${minutes} ${minutes === 1 ? 'minute' : 'minutes'}, no email needed, and your answers stay in this page's address so a result can be shared.`}
+        lede={`${total} questions about how your team works today. No email is needed; your answers stay in the page address so you can choose to share the result.`}
         compact
       />
       <div ref={topRef} className="container-base scroll-mt-20 py-10 md:py-14">

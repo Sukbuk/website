@@ -3,10 +3,9 @@ import { nonEmpty, practiceIdSchema, slug, yearMonth } from './base';
 
 export { practiceIdSchema };
 export type { PracticeId } from './base';
+export * from './brand';
 export * from './learn';
-export * from './pricing';
 export * from './engine';
-export * from './crm';
 
 /**
  * Content schemas. These are the single source of truth: every TypeScript type used by the site is
@@ -52,8 +51,6 @@ export const siteSchema = z.object({
   strengths: z.array(nonEmpty).min(1),
   social: z.object({ linkedin: z.string().url() }),
   seo: z.object({
-    url: z.string().url(),
-    defaultTitle: nonEmpty,
     description: nonEmpty,
   }),
   practices: z.array(practiceSchema).min(1),
@@ -65,9 +62,6 @@ export const siteSchema = z.object({
 
 export const experienceSchema = z.object({
   id: slug,
-  company: nonEmpty,
-  /** Shown as "(formerly X)" where a company has been renamed. */
-  formerly: nonEmpty.optional(),
   position: nonEmpty,
   location: nonEmpty,
   type: nonEmpty,
@@ -84,6 +78,7 @@ export const projectSchema = z.object({
   title: nonEmpty,
   subtitle: nonEmpty,
   company: nonEmpty,
+  clientNamePermitted: z.boolean().default(false),
   date: nonEmpty,
   practice: practiceIdSchema,
   challenge: nonEmpty,

@@ -247,7 +247,7 @@
     background-size: 32px 32px;
   }
 
-  /* Wide variant for data-dense screens such as the CRM console. */
+  /* Wide variant for data-dense workspaces. */
   .container-wide {
     @apply mx-auto w-full max-w-[88rem] px-4 sm:px-6 lg:px-8;
   }

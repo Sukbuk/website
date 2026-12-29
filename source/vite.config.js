@@ -1,4 +1,4 @@
-import { copyFileSync } from 'node:fs'
+import { copyFileSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
@@ -18,9 +18,28 @@ function spaFallback() {
   }
 }
 
+function brandHtml() {
+  const brand = JSON.parse(readFileSync(resolve(import.meta.dirname, 'src/content/brand.json'), 'utf8'))
+  const escape = (value) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  const values = {
+    '{{BRAND_NAME}}': brand.name,
+    '{{BRAND_TAGLINE}}': brand.tagline,
+    '{{BRAND_DOMAIN}}': brand.domain,
+  }
+  return {
+    name: 'brand-html',
+    transformIndexHtml(html) {
+      return Object.entries(values).reduce(
+        (result, [placeholder, value]) => result.replaceAll(placeholder, escape(value)),
+        html,
+      )
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), spaFallback()],
+  plugins: [react(), brandHtml(), spaFallback()],
   base: '/website/',
   test: {
     // Tests live at the repository root (./tests), outside the app folder.
