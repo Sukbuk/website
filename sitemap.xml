@@ -37,11 +37,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sukbuk.github.io/website/pricing/</loc>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://sukbuk.github.io/website/quote/</loc>
+    <loc>https://sukbuk.github.io/website/scope/</loc>
     <priority>0.9</priority>
   </url>
   <url>
@@ -49,7 +45,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://sukbuk.github.io/website/toolkit/roi-calculator/</loc>
+    <loc>https://sukbuk.github.io/website/toolkit/opportunity-sizer/</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -69,17 +65,17 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://sukbuk.github.io/website/insights/fixed-price-or-time-and-materials/</loc>
+    <loc>https://sukbuk.github.io/website/insights/map-friction-before-automation/</loc>
     <lastmod>2026-11-12</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://sukbuk.github.io/website/insights/what-a-discovery-sprint-delivers/</loc>
+    <loc>https://sukbuk.github.io/website/insights/what-a-workflow-brief-captures/</loc>
     <lastmod>2026-11-05</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://sukbuk.github.io/website/insights/automation-roi-back-of-envelope/</loc>
+    <loc>https://sukbuk.github.io/website/insights/sizing-workflow-capacity/</loc>
     <lastmod>2026-10-22</lastmod>
     <priority>0.5</priority>
   </url>

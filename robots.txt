@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /website/
-Disallow: /website/crm
 
 Sitemap: https://sukbuk.github.io/website/sitemap.xml

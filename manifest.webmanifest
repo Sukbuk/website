@@ -1,7 +1,7 @@
 {
-  "name": "Suko Sulaimon",
-  "short_name": "Suko",
-  "description": "Sr. Technical Adoption Specialist at Autodesk. I coach enterprise AECO teams on technology adoption and build custom solutions on Autodesk Forma, Autodesk Platform Services, and automation.",
+  "name": "SukSmith",
+  "short_name": "SukSmith",
+  "description": "Independent AEC technology studio helping teams improve workflows, connect project data and adopt practical automation.",
   "start_url": "/website/",
   "display": "minimal-ui",
   "theme_color": "#0b0f14",

@@ -1,0 +1,1 @@
+import{d as e,f as t,u as n}from"./SwitchLayoutGroupContext-DVLhVBPY.js";import{i as r,n as i}from"./jsx-runtime-DyZJNswf.js";var a=r(i(),1);function o(){!e.current&&n();let[r]=(0,a.useState)(t.current);return r}export{o as t};
