@@ -616,3 +616,94 @@ chunk.
 
 **Review:** The project path is now `/website/`; GitHub Pages host-domain references remain unchanged.
 **Verification:** `cd source && npm run verify` passes, and the built HTML points to `/website/manifest.webmanifest`.
+
+## 23. Round 4 — Price-free public studio site + private business studio (PLAN ONLY; awaiting approval)
+
+> This repo and its Pages site are **public**. This section records architecture and decisions only. Rates,
+> margins, benchmarks, pipeline data and research notes belong in the **private studio repo**, never here.
+
+### Decisions captured (2026-12-28)
+
+| Topic | Decision |
+|---|---|
+| Employment | Founder is employed at Autodesk; outside activity is approved. Public site drops the employer mention and uses a neutral independence statement. |
+| Brand | New business name headlines the site and LinkedIn; founder is the named founder. **Placeholder: "SukSmith"**, fully configurable (see 23.2) until the trademark search finishes. |
+| Public content | Capabilities, opportunities, nuances, relatability. No prices, fees, durations, hours, budgets, terms or guarantees. Principles replace specific terms. Applicable to any client regardless of timeline, hours, budget or terms. |
+| Case studies | Anonymize by default; name a client only with written permission (`clientNamePermitted`). |
+| Intake | Drop budget and timeline qualifiers and the `estimate` field. Keep mailto now; webhook later. |
+| Internal home | Separate **private** GitHub repo (sibling directory scaffolded here, remote created by the user). |
+| ICPs | AEC design firms, GCs/VDC, owners/operators, building-product manufacturers, Autodesk resellers/partners. |
+| Capacity | Part-time, 20+ hrs/week (base input of the private model). |
+| Scope | Plan only until approved. |
+
+### Principle: scope is public, price is private
+
+Two surfaces, one shared brief-token contract:
+
+- **Public static site** (GitHub Pages, price-free): capabilities, journeys, stories, field guide, scope canvas (brief), client spaces, intake.
+- **Private studio** (private repo, never deployed): interactive pricing sheet, business/GTM model, CRM, proposals, strategy docs.
+
+### 23.1 Phase 0 — Guardrails and clearance (no code)
+
+- [ ] User confirms this plan; reply "approved" to start Phase 1.
+- [ ] Brand clearance: registrar, USPTO + Massachusetts (+ EUIPO if selling in the EU) searches for the final name in IC 042 / 035 / 041 (+ 009 if shipping add-ins); LinkedIn page slug.
+- [ ] Read the current Autodesk Legal Notices and Trademarks page by hand (automated fetch returned 403). No Autodesk marks in the name, domain or handles; no "partner/certified/authorized" claims.
+- [ ] Founder confirms employment-agreement terms (IP assignment, confidential information, outside activity) and written permission for any named client.
+- [ ] Create the private repo remote.
+
+### 23.2 Phase 1 — Private studio scaffold and non-destructive extraction
+
+- [ ] Scaffold `../studio` as a sibling directory with its own git repo, README and `.gitignore`; it must never be copied into `source/` or the Pages artifact.
+- [ ] Copy (do not delete yet) the pricing engine, `pricing.json`, `crm.json`, CRM modules and their tests into the studio. Prove the studio tests pass on their own.
+- [ ] Introduce a single brand source of truth `source/src/content/brand.json` (name, descriptor, tagline, slug, domain, independence statement, trademark attribution). All titles, JSON-LD, manifest, `llms.txt`, footer and OG text read from it; a content check fails on a hard-coded brand string elsewhere.
+- [ ] Define the **brief-token contract** (`b1.`) with golden test vectors duplicated in both repos.
+
+### 23.3 Phase 2 — Public price strip with guards
+
+- [ ] Add a **price-leak guard** to `check:content` and a post-build scan of `dist/` for `$`, price/pricing/cost/fee, hours, weeks, budget, "per month", retainer, warranty-length and similar; fail the build on a hit.
+- [ ] Replace public `pricing.json` with `capabilities.json` (what it is, when it matters, opportunities, nuances, "you'll recognize this if…", platform/persona fit, proof refs). No fee/duration/hour fields in the schema.
+- [ ] Remove Pricing and Get-a-quote from nav, mobile bar, footer, command palette, sitemap, JSON-LD and `llms.txt`; remove price copy from `site`, `services`, `finder`, `assessment`, `radar`, `insights`, `trust`, `projects`.
+- [ ] Remove the public `/crm` route and the footer "Owner" group; hide the skin switcher.
+- [ ] Reframe Trust as principles (no terms); drop budget/timeline qualifiers and `estimate` from intake; soften the response-time promise.
+- [ ] Move or delete `docs/engine/PRICING.md` and `CRM.md` public copies once the studio has them; retire public tests that cover removed behavior.
+
+### 23.4 Phase 3 — Public experience upgrade
+
+- [ ] Rebrand home: story-led hero, no price, no employer; name + descriptor lockup + founder byline; "Independent consultancy; not affiliated with, sponsored or endorsed by Autodesk." plus footer trademark attribution; no Autodesk logos or colors.
+- [ ] **Journey engine** (`journeys.json`): persona × situation entry points reusing `recommend/finder.ts` weights; persisted persona chip.
+- [ ] **Story engine** (`stories.json`): scenes Before → Friction → Turning point → After → Nuance; anonymized by default.
+- [ ] **AEC Workflow/Friction Map** (SVG: author → coordinate → cloud → automate → deliver/operate): visitors pin friction points to produce an Engagement Brief.
+- [ ] Quote/CPQ → **Scope Canvas / Engagement Brief**: price-free, shareable, versioned `b1.` token; priced only in the private studio.
+- [ ] ROI → **Opportunity Sizer** (visitor's own numbers, no payback against our fees); keep readiness; radar → dated, sourced "Ecosystem outlook".
+- [ ] Fix `Reveal` blank bands for print and deep-link anchors; clear the seven lint warnings; add an OG image.
+
+### 23.5 Phase 4 — Client spaces and intake
+
+- [ ] `/for#<token>` personalized welcome and `/engagement#<token>` status snapshot: fragment-token driven, `noindex`, no client data in the repo, generated by the studio. Static snapshot now; server in a later phase.
+- [ ] Intake asks role, organization type, situation, platforms and free text; attaches the brief token; mailto now, webhook-ready.
+
+### 23.6 Phase 5 — Private studio hardening (business + GTM model)
+
+- [ ] `pricing-sheet.html`: single-file interactive sheet (localStorage, JSON import/export, print) with tabs: assumptions and capacity; service catalog and pricing models (incl. channel/partner pricing); scoped estimator that accepts a public brief token; proposal/SOW and client-link generator; funnel/CAC/LTV/pipeline by channel; 12–24-month plan with scenarios, sensitivity, capacity wall and runway; productization ladder with evidence gates; risk/compliance checklist. All numbers labelled placeholders.
+- [ ] Extend CRM with service line, ICP, channel, persona, recurring revenue and productization tags.
+- [ ] Strategy docs in the studio: `BUSINESS_MODEL`, `GTM_PLAYBOOK`, `OUTLOOK`, `RISKS`, `PRICING_POLICY`, `LINKEDIN_PLAYBOOK`; move the research brief there.
+
+### 23.7 Phase 6 — Rollout and verification
+
+- [ ] Docs cleanup: refresh stale `IMPLEMENTATION_STATUS.md`, `INDEX.md`, `PLAN_SUMMARY.md`, `00-READ-ME-FIRST.md`, `QUICKSTART.md`, `docs/plan/*`; fix `AGENTS.md` stale paths; README naming.
+- [ ] `cd source && npm run verify` plus the dist price scan; Playwright matrix (routes × widths × themes), keyboard, reduced motion, a11y; bundle budget (200 kB JS / 15 kB CSS) holds.
+- [ ] Confirm no studio file or price string appears in `dist/` and that `deploy.yml` publishes only `source/dist`.
+- [ ] Add a review section here, update `PROMPT_HISTORY.md`, record lessons.
+
+### Risks
+
+- Pricing is woven through about 90 source files and 25 test files: extract non-destructively first, strip second.
+- Public git history already contains proposed prices (low sensitivity, marked proposed); a history rewrite is optional and out of scope unless requested.
+- Autodesk trademark and employment terms need human verification; this plan is not legal advice.
+- The "SukSmith" placeholder must be cleared before any LinkedIn launch.
+
+### Open items for the user
+
+- Registrar, trademark and LinkedIn slug results for the final name.
+- Written client permission, if named case studies are wanted.
+- Confirmation that the Trust page may describe principles only, with specifics going into proposals.

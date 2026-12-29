@@ -161,3 +161,15 @@ docs/plan/
 > instead of github.io, i chnged the folder project to "website", make sure all the references apply as well. I will redploy if needed.
 
 **Result**: Updated the project-site base path, generated URLs, tests, documentation and local Git remote to use the renamed `website` repository.
+
+---
+
+## Round 4 planning: price-free studio site and private business model
+
+**Date**: 2026-12-28
+
+**Prompt**:
+
+> Analyze the current state of the project and files. Let's take another look as a second opinion. The foundation is set and looks good, but we can do better. Let's improve the UI/UX, practicality, ingenuity and creativity. Also I don't want to include any pricing or costs on the site. Instead, lets create an internal interactive (html) pricing sheet based on service options, I like the initial concept let's harden it to formulate a business and GTM model. Customer facing info should still be capabilities, oppurtunities, nuances, and relatability. Cost, crm, pipeline, stragedy, etc, should be internal facing documents. This needs to be the foundation of a sevice based saas business, adjectent to autodesk and aec technology. Plan first, be thorough, think critically, ask questions, conduct research, consideroutlook, etc. Also give some recomendations on pilot business names that could headline this website and also be promoted via linkedin. Remember this website must remain static for the PoC, but have a robust engine to facilitate lead intake, active client service customizatifon, navigation, and user story telling.
+
+**Result**: Plan-only round. Audited the site, ran research on the Autodesk ecosystem, market/GTM and names, collected decisions, and wrote the Round 4 plan (section 23 of `docs/tasks/todo.md`). No code was changed; implementation awaits approval.
