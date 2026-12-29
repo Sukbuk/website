@@ -170,17 +170,16 @@ describe('slot view', () => {
 
 describe('booking URL state', () => {
   it('reads valid parameters and drops invalid ones', () => {
-    expect(parseBookingParams('?type=scoping&pkg=adoption-sprint&tz=Europe/Paris&day=2027-01-12&slot=2027-01-12T15:00:00.000Z', cfg))
-      .toEqual({ type: 'scoping', pkg: 'adoption-sprint', tz: 'Europe/Paris', day: '2027-01-12', slot: '2027-01-12T15:00:00.000Z' });
+    expect(parseBookingParams('?type=scoping&tz=Europe/Paris&day=2027-01-12&slot=2027-01-12T15:00:00.000Z', cfg))
+      .toEqual({ type: 'scoping', tz: 'Europe/Paris', day: '2027-01-12', slot: '2027-01-12T15:00:00.000Z' });
     expect(parseBookingParams('?type=nope&pkg=a b&tz=Mars/Base&day=tomorrow&slot=later', cfg)).toEqual({});
-    expect(parseBookingParams('?pkg=ghost', cfg, ['adoption-sprint'])).toEqual({});
     expect(parseBookingParams(new URLSearchParams('type=intro'), cfg)).toEqual({ type: 'intro' });
   });
 
   it('writes a stable query string and round-trips', () => {
-    const state = { slot: '2027-01-12T15:00:00.000Z', type: 'intro', tz: 'Europe/Paris', pkg: 'adoption-sprint', day: '2027-01-12' };
+    const state = { slot: '2027-01-12T15:00:00.000Z', type: 'intro', tz: 'Europe/Paris', day: '2027-01-12' };
     const search = buildBookingSearch(state);
-    expect(search.startsWith('?type=intro&pkg=adoption-sprint&tz=Europe%2FParis&day=2027-01-12&slot=')).toBe(true);
+    expect(search.startsWith('?type=intro&tz=Europe%2FParis&day=2027-01-12&slot=')).toBe(true);
     expect(parseBookingParams(search, cfg)).toEqual(state);
     expect(buildBookingSearch({})).toBe('');
   });

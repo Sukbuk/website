@@ -3,9 +3,7 @@ import { content } from '../content';
 import { features } from '../engine/react/instances';
 import { openPalette } from '../engine/react/palette';
 import { Button } from './Button';
-import { CapacityBadge } from './CapacityBadge';
 import { Icon } from './Icon';
-import { SkinSwitcher } from './SkinSwitcher';
 
 const { site, brand, engine } = content;
 const YEAR = new Date().getFullYear();
@@ -28,7 +26,6 @@ export default function Footer() {
             </p>
             <p className="text-sm text-ink-muted">{brand.descriptor}. {brand.tagline}</p>
             <p className="max-w-prose text-xs text-ink-muted">{brand.independenceStatement}</p>
-            <CapacityBadge />
             <div className="flex flex-wrap gap-3">
               <Button to={engine.nav.cta.to} size="sm" iconRight="arrow-right">{engine.nav.cta.label}</Button>
               {features.palette && (
@@ -63,7 +60,6 @@ export default function Footer() {
             </li>
             <li><span className={`${linkClass} cursor-default hover:text-ink-muted`}><Icon name="map-pin" />{site.location}</span></li>
           </ul>
-          <SkinSwitcher className="md:w-80" />
         </div>
 
         <div className="mt-8 flex flex-col gap-2 border-t border-rule pt-6 text-sm text-ink-muted sm:flex-row sm:justify-between">

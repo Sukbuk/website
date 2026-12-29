@@ -42,7 +42,7 @@ export default function Insights() {
       <PageHero
         eyebrow="Insights"
         title="Short, practical writing"
-        lede="Notes on pricing, process, automation and adoption, written to help you make a decision rather than to fill a feed."
+        lede="Field notes on AEC workflows, automation and adoption, written to help you make a better-informed decision."
         compact
       />
 

@@ -8,7 +8,7 @@ import { PageHero, SectionHead } from '../components/ui/PageHero';
 import { IconTile } from '../components/ui/Stat';
 import { content } from '../content';
 
-const { trust, process, pricing } = content;
+const { trust, process } = content;
 
 export default function Trust() {
   return (
@@ -16,7 +16,7 @@ export default function Trust() {
       <PageHero
         eyebrow="Trust"
         title="What you can count on"
-        lede="Commitments, not slogans. Each one is written into the scope document before work starts, so you can hold us to it."
+        lede="Principles for clear, responsible collaboration. Each engagement should make assumptions, ownership and trade-offs visible."
       />
 
       <section aria-labelledby="commitments-heading" className="container-base py-14 md:py-16">
@@ -71,9 +71,6 @@ export default function Trust() {
                 ))}
               </SpecList>
             </Panel>
-            <p className="mt-4 text-sm text-ink-muted">
-              Quotes are valid for {pricing.validDays} days. Changes after sign-off are written up and priced before work begins.
-            </p>
           </div>
         </div>
       </section>

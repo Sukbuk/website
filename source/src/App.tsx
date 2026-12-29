@@ -55,7 +55,6 @@ function RouteEffects() {
       return m;
     });
 
-    if (meta.route?.page === 'pricing') track('pricing-viewed');
     if (meta.route?.page === 'book') track('book-viewed');
     if (meta.route?.page === 'article') track('article-read');
 
@@ -100,8 +99,6 @@ function PageFallback() {
 }
 
 function Shell() {
-  const { pathname } = useLocation();
-  const inConsole = pathname === '/crm' || pathname.startsWith('/crm/');
   const routes = useMemo(
     () => ROUTES.map((spec) => <Route key={spec.path} path={spec.path} element={<PageBoundary spec={spec} />} />),
     [],
@@ -110,7 +107,7 @@ function Shell() {
   return (
     <div className="flex min-h-screen flex-col bg-canvas text-ink">
       <Navigation />
-      <main id="main" tabIndex={-1} className={inConsole ? 'flex-grow focus:outline-none' : 'flex-grow pb-16 focus:outline-none md:pb-0'}>
+      <main id="main" tabIndex={-1} className="flex-grow pb-16 focus:outline-none md:pb-0">
         <Suspense fallback={<PageFallback />}>
           <Routes>
             {routes}
@@ -120,7 +117,7 @@ function Shell() {
         </Suspense>
       </main>
       <Footer />
-      {!inConsole && <MobileBar />}
+      <MobileBar />
       {features.palette && <CommandPalette />}
       <Toaster />
     </div>

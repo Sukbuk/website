@@ -16,7 +16,7 @@ const ldNodes = (html: string): Record<string, unknown>[] =>
   [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
 
 describe('renderShell', () => {
-  const meta = { ...pageMeta('/pricing'), title: 'A "quoted" <title>', description: 'Fish & chips' };
+  const meta = { ...pageMeta('/services'), title: 'A "quoted" <title>', description: 'Fish & chips' };
 
   it('swaps the head tags and escapes attribute text', () => {
     const html = renderShell(template, meta, { jsonLd: [], noscript: '<p>hi</p>', ogSiteName: content.brand.name });
@@ -60,18 +60,18 @@ describe('buildStaticSite', () => {
   });
 
   it('leaves feature-gated routes out', () => {
-    const off = { ...content, engine: { ...content.engine, features: { ...content.engine.features, pricing: false } } };
+    const off = { ...content, engine: { ...content.engine, features: { ...content.engine.features, opportunity: false } } };
     const built = buildStaticSite(template, off);
-    expect(built.map((f) => f.path)).not.toContain('pricing/index.html');
-    expect(built.find((f) => f.path === 'sitemap.xml')?.contents).not.toContain('/pricing/');
+    expect(built.map((f) => f.path)).not.toContain('toolkit/opportunity-sizer/index.html');
+    expect(built.find((f) => f.path === 'sitemap.xml')?.contents).not.toContain('/toolkit/opportunity-sizer/');
   });
 
-  it('marks the CRM noindex and hides it from crawlers', () => {
-    expect(byPath('crm/index.html')).toContain('name="robots" content="noindex, nofollow"');
+  it('does not emit internal routes into the static public site', () => {
+    expect(files.map((f) => f.path)).not.toContain('crm/index.html');
     expect(byPath('index.html')).not.toContain('noindex');
     expect(sitemapXml()).not.toContain('/website/crm');
     expect(robotsTxt()).toContain('Allow: /website/');
-    expect(robotsTxt()).toContain('Disallow: /website/crm');
+    expect(robotsTxt()).not.toContain('/website/crm');
     expect(robotsTxt()).toContain(`Sitemap: ${content.brand.domain}/sitemap.xml`);
   });
 
@@ -121,15 +121,14 @@ describe('structured data', () => {
     const crumbs = ldNodes(byPath(shellPath(`/services/${track.id}`))).find((n) => n['@type'] === 'BreadcrumbList') as {
       itemListElement: { name: string; position: number }[];
     };
-    expect(crumbs.itemListElement.map((c) => c.name)).toEqual(['Home', 'Services', track.label]);
+    expect(crumbs.itemListElement.map((c) => c.name)).toEqual(['Home', 'Capabilities', track.label]);
     expect(crumbs.itemListElement.map((c) => c.position)).toEqual([1, 2, 3]);
   });
 
-  it('withholds prices until pricing is approved', () => {
+  it('does not publish commercial offers or pricing metadata', () => {
     const meta = pageMeta(`/services/${content.tracks[0].id}`);
-    const priced = (c: typeof content) => JSON.stringify(jsonLdFor(meta, c));
-    expect(content.pricing.status).toBe('proposed');
-    expect(priced(content)).not.toContain('priceSpecification');
-    expect(priced({ ...content, pricing: { ...content.pricing, status: 'approved' } })).toContain('priceSpecification');
+    const structuredData = JSON.stringify(jsonLdFor(meta, content));
+    expect(structuredData).not.toContain('"@type":"Offer"');
+    expect(structuredData).not.toContain('priceSpecification');
   });
 });

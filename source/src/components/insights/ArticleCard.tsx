@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { content } from '../../content';
 import type { Article } from '../../content/schema';
 import { readingTimeLabel } from '../../engine/learn/ui';
-import { formatDate } from '../../engine/pricing';
+import { formatArticleDate } from '../../engine/learn/ui';
 import { cx } from '../../lib/cx';
 import { Chip } from '../Chip';
 import { Icon } from '../Icon';
@@ -27,7 +27,7 @@ export function ArticleCard({ article, featured = false, className }: ArticleCar
     >
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-ink-muted">
         {featured && <span className="rounded-sm bg-accent px-2 py-0.5 font-semibold text-on-accent">Latest</span>}
-        <time dateTime={article.date}>{formatDate(article.date)}</time>
+        <time dateTime={article.date}>{formatArticleDate(article.date)}</time>
         <span aria-hidden>/</span>
         <span>{readingTimeLabel(article.readingMinutes)}</span>
         {track && (

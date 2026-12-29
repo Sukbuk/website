@@ -1,7 +1,6 @@
 [
   {
-    "id": "autodesk-apps-systems-engineer",
-    "company": "Autodesk",
+    "id": "aec-adoption-specialist",
     "position": "Sr. Technical Adoption Specialist",
     "location": "Boston, MA",
     "type": "Full-time",
@@ -24,8 +23,7 @@
     ]
   },
   {
-    "id": "autodesk-senior-technology-consultant",
-    "company": "Autodesk",
+    "id": "senior-technology-consultant",
     "position": "Senior Technology Consultant",
     "location": "Boston, MA",
     "type": "Full-time",
@@ -46,15 +44,14 @@
     ]
   },
   {
-    "id": "autodesk-technical-consultant",
-    "company": "Autodesk",
+    "id": "technology-consultant",
     "position": "Technical Consultant",
     "location": "Boston, MA",
     "type": "Full-time",
     "startDate": "2022-05",
     "endDate": "2024-04",
     "current": false,
-    "description": "Architected, developed, and delivered custom software integrations for Autodesk's enterprise customers.",
+    "description": "Architected, developed, and delivered custom software integrations for enterprise AEC technology customers.",
     "highlights": [
       "Led technical teams on custom Revit add-in development",
       "Delivered proof-of-concept solutions through to production",
@@ -70,8 +67,7 @@
     ]
   },
   {
-    "id": "asc-bim-supervisor",
-    "company": "ASC Engineered Solutions",
+    "id": "bim-digital-solutions-supervisor",
     "position": "BIM and Digital Solutions Supervisor",
     "location": "North Kingstown, RI",
     "type": "Full-time",
@@ -93,8 +89,7 @@
     ]
   },
   {
-    "id": "anvil-revit-designer",
-    "company": "Anvil International",
+    "id": "revit-designer-bim-coordinator",
     "position": "Sr. Revit Designer / BIM Coordinator",
     "location": "North Kingstown, RI",
     "type": "Full-time",
@@ -115,8 +110,7 @@
     ]
   },
   {
-    "id": "schneider-test-engineer",
-    "company": "Schneider Electric",
+    "id": "test-engineer",
     "position": "Test Engineer",
     "location": "Foxboro, MA",
     "type": "Full-time",
@@ -138,9 +132,7 @@
     ]
   },
   {
-    "id": "invensys-manufacturing-engineer",
-    "company": "Invensys",
-    "formerly": "Acquired by Schneider Electric",
+    "id": "manufacturing-engineer",
     "position": "Manufacturing Engineer",
     "location": "Foxboro, MA",
     "type": "Full-time",
@@ -160,8 +152,7 @@
     ]
   },
   {
-    "id": "seaside-cnc-programmer",
-    "company": "Seaside Casual / Arnold Lumber Company",
+    "id": "cnc-programmer",
     "position": "CNC Programmer",
     "location": "Rhode Island",
     "type": "Full-time",

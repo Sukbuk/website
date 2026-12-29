@@ -1,5 +1,4 @@
 import { content } from '../../content';
-import type { PricingPackage } from '../../content';
 import { pageMeta } from '../routing/meta';
 import type { PageMeta } from '../routing/meta';
 
@@ -32,31 +31,7 @@ function business(c: Content): Node {
   };
 }
 
-/** The smallest price a package is quoted from, or undefined when it is quoted individually. */
-function startingPrice(pkg: PricingPackage): number | undefined {
-  if (pkg.kind === 'fixed') return pkg.price;
-  if (pkg.kind === 'scoped') return pkg.base;
-  if (pkg.kind === 'subscription') return pkg.monthly;
-  return undefined;
-}
-
-/** Prices appear in structured data only once the pricing file says they are approved. */
-function offer(c: Content, pkg: PricingPackage): Node {
-  const price = c.pricing.status === 'approved' ? startingPrice(pkg) : undefined;
-  return {
-    '@type': 'Offer',
-    itemOffered: { '@type': 'Service', name: pkg.label, description: pkg.summary },
-    ...(price !== undefined && {
-      priceSpecification: {
-        '@type': 'PriceSpecification',
-        priceCurrency: c.pricing.currency,
-        [pkg.kind === 'fixed' ? 'price' : 'minPrice']: price,
-      },
-    }),
-  };
-}
-
-function service(c: Content, name: string, description: string, url: string, packages: readonly PricingPackage[]): Node {
+function service(c: Content, name: string, description: string, url: string): Node {
   return {
     '@context': SCHEMA,
     '@type': 'Service',
@@ -64,9 +39,6 @@ function service(c: Content, name: string, description: string, url: string, pac
     description,
     url,
     provider: { '@id': businessId(c) },
-    ...(packages.length > 0 && {
-      hasOfferCatalog: { '@type': 'OfferCatalog', name, itemListElement: packages.map((p) => offer(c, p)) },
-    }),
   };
 }
 
@@ -91,9 +63,7 @@ function breadcrumbs(c: Content, meta: PageMeta): Node | null {
 }
 
 /**
- * Structured data for one URL. Every node describes something visible on that page, and prices
- * are left out until `pricing.status` is "approved", so search results never advertise a number
- * the business has not committed to.
+ * Structured data for one URL. Nodes describe only public capabilities and visible page content.
  */
 export function jsonLdFor(meta: PageMeta, c: Content = content): Node[] {
   const nodes: Node[] = [business(c)];
@@ -105,13 +75,12 @@ export function jsonLdFor(meta: PageMeta, c: Content = content): Node[] {
 
   if (page === 'track') {
     const track = c.trackById(meta.params.track);
-    if (track) nodes.push(service(c, track.label, track.summary, meta.canonical, c.packagesForTrack(track.id)));
+    if (track) nodes.push(service(c, track.label, track.summary, meta.canonical));
   }
 
   if (page === 'practice') {
     const practice = c.practice(meta.params.practice as 'consulting' | 'coaching');
-    const packages = c.tracksFor(practice.id).flatMap((t) => c.packagesForTrack(t.id));
-    nodes.push(service(c, practice.label, practice.summary, meta.canonical, packages));
+    nodes.push(service(c, practice.label, practice.summary, meta.canonical));
   }
 
   if (page === 'article') {

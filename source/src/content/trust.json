@@ -4,63 +4,63 @@
       "id": "fixed-scope",
       "icon": "badge-check",
       "title": "Written scope and acceptance criteria",
-      "body": "Before work starts, you receive a document that says what is being built and how we both will know it is done.",
+      "body": "Clarity comes first: the intended outcome, boundaries and signs of success should be understandable to everyone involved.",
       "points": [
-        "Milestones are accepted against the written criteria",
-        "Changes are written up and priced before work begins",
-        "Payment follows acceptance, not the calendar"
+        "Make assumptions visible",
+        "Connect decisions to observable outcomes",
+        "Revisit scope when new information changes the problem"
       ]
     },
     {
       "id": "ownership",
       "icon": "handshake",
       "title": "You own what is built",
-      "body": "Source code, documentation and intellectual property transfer to you when the invoice is paid.",
+      "body": "The work should fit your operating environment, with clear ownership of data, access and the resulting artifacts.",
       "points": [
-        "Work lives in your repository and your cloud accounts from day one",
-        "No proprietary runtime or hidden dependency on us",
-        "Third-party licences are listed in the handover"
+        "Prefer client-controlled systems and accounts",
+        "Document dependencies and operating assumptions",
+        "Avoid unnecessary lock-in"
       ]
     },
     {
       "id": "security",
       "icon": "lock",
       "title": "Security as a default",
-      "body": "Least-privilege access, secrets kept out of code, and dependencies patched on a schedule.",
+      "body": "Security belongs in the design, delivery and operating conversation—not as a last-minute checklist.",
       "points": [
-        "Credentials are held in your secret manager, never in a repository",
-        "Dependency updates are reviewed monthly on care plans",
-        "Security review and threat modelling available as an add-on"
+        "Use access appropriate to the task",
+        "Keep sensitive values out of source code",
+        "Make data flows and responsibilities explicit"
       ]
     },
     {
-      "id": "warranty",
+      "id": "continuity",
       "icon": "life-buoy",
-      "title": "Four weeks of post-launch support",
-      "body": "If something we built does not work as specified after launch, we fix it at no charge for four weeks.",
+      "title": "Designed for continuity",
+      "body": "A useful handover makes it easier for your team to understand, operate and evolve the work.",
       "points": [
-        "Extend the window by eight weeks as an add-on",
-        "Care plans pick up where the warranty ends",
-        "Critical defects are prioritised ahead of new work"
+        "Share operating context, not just deliverables",
+        "Identify ownership and dependencies",
+        "Make future changes easier to reason about"
       ]
     },
     {
       "id": "communication",
       "icon": "message",
       "title": "Plain, regular communication",
-      "body": "A short written status each week, a demo each release cycle, and one person who answers when you write.",
+      "body": "Good collaboration makes decisions, risks and next steps visible to the people who need them.",
       "points": [
-        "One named contact for the whole engagement",
-        "Risks are raised early and in writing",
-        "No jargon without an explanation"
+        "Raise risks early",
+        "Explain technical trade-offs plainly",
+        "Keep the right people connected"
       ]
     }
   ],
   "ownership": [
-    { "label": "Source code", "value": "Yours on payment" },
-    { "label": "Documentation", "value": "Yours on payment" },
-    { "label": "Hosting accounts", "value": "Created in your name" },
-    { "label": "Confidentiality", "value": "Mutual NDA available before any scoping call" }
+    { "label": "Data", "value": "Use and access should be explicit" },
+    { "label": "Systems", "value": "Prefer client-controlled environments" },
+    { "label": "Dependencies", "value": "Documented for operational clarity" },
+    { "label": "Security", "value": "Considered throughout the work" }
   ],
   "disclosure": "This page lists commitments, not certifications. No third-party audit, SOC 2 report or industry certification is claimed. If your procurement process requires one, we will say so plainly and discuss options."
 }

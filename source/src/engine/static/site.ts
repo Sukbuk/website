@@ -33,7 +33,7 @@ function noscriptFor(c: Content, meta: PageMeta): string {
     `<h1>${escapeHtml(heading)}</h1>`,
     `<p>${escapeHtml(meta.description)}</p>`,
     `<nav aria-label="Primary"><ul>${links}<li><a href="${sitePath('/contact')}">Contact</a></li></ul></nav>`,
-    `<p>The quote builder, booking and tools need JavaScript. You can also email <a href="mailto:${escapeHtml(c.site.email)}">${escapeHtml(c.site.email)}</a>.</p>`,
+    `<p>Interactive tools and booking need JavaScript. You can also email <a href="mailto:${escapeHtml(c.site.email)}">${escapeHtml(c.site.email)}</a>.</p>`,
     '</main>',
   ].join('');
 }
@@ -89,23 +89,17 @@ export function webManifest(c: Content = content): string {
   )}\n`;
 }
 
-/** A plain-text summary for language-model crawlers (llmstxt.org): what the site offers, linked, with the pricing caveat stated. */
+/** A plain-text summary for language-model crawlers (llmstxt.org): public capabilities and links. */
 export function llmsTxt(c: Content = content): string {
   const features = c.engine.features;
   const pages = concreteRoutes(enabledRoutes(c.engine.routes, features), c.collections)
     .filter(({ route }) => !route.noindex)
     .map(({ url }) => pageMeta(url, features))
     .map((m) => `- [${m.name}](${m.canonical}): ${m.description}`);
-  const pricing =
-    c.pricing.status === 'approved'
-      ? 'Prices listed on this site are approved; the written quote is the binding figure.'
-      : 'Prices listed on this site are proposed and not yet final; the written quote is the binding figure.';
   return [
     `# ${c.brand.name}`,
     '',
     `> ${c.site.seo.description}`,
-    '',
-    pricing,
     '',
     '## Pages',
     '',

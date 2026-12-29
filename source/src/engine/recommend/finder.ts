@@ -1,108 +1,75 @@
 import type { Finder, FinderQuestion } from '../../content/schema';
 
-/** Question id -> chosen option id. */
 export type FinderAnswers = Record<string, string>;
 
-export interface RankedPackage {
-  packageId: string;
+export interface RankedCapability {
+  capabilityId: string;
   score: number;
-  /** This package's portion of the total positive score, 0 to 1. */
   share: number;
-  /** Labels of the chosen options that moved this package's score. */
   reasons: string[];
 }
 
 export interface Recommendation {
-  /** Null only when `packageIds` is empty. */
-  primary: RankedPackage | null;
-  alternatives: RankedPackage[];
-  /** Quote-builder defaults implied by the answers; later questions override earlier ones. */
-  defaults: { clarity?: string; urgency?: string };
+  primary: RankedCapability | null;
+  alternatives: RankedCapability[];
   answered: number;
   total: number;
   complete: boolean;
 }
 
-/** Alternatives must reach this fraction of the primary score to be worth showing. */
 const ALTERNATIVE_FLOOR = 0.4;
 const MAX_ALTERNATIVES = 2;
 
-/*
- * Content is cast from JSON rather than parsed in the browser, so optional-with-default fields
- * (`weights`, `sets`) can be absent at runtime even though the type says they are present.
- */
 function chosenOption(question: FinderQuestion, answers: FinderAnswers) {
   const optionId = Object.hasOwn(answers, question.id) ? answers[question.id] : undefined;
-  return optionId === undefined ? undefined : question.options.find((o) => o.id === optionId);
+  return optionId === undefined ? undefined : question.options.find((option) => option.id === optionId);
 }
 
-export function rankPackages(
-  finder: Finder,
-  answers: FinderAnswers,
-  packageIds: readonly string[],
-): RankedPackage[] {
-  const order = [...new Set(packageIds)];
-  const entries = new Map<string, { score: number; reasons: string[] }>(
-    order.map((id) => [id, { score: 0, reasons: [] }]),
-  );
+export function rankCapabilities(finder: Finder, answers: FinderAnswers, capabilityIds: readonly string[]): RankedCapability[] {
+  const order = [...new Set(capabilityIds)];
+  const entries = new Map(order.map((id) => [id, { score: 0, reasons: [] as string[] }]));
 
   for (const question of finder.questions) {
     const option = chosenOption(question, answers);
     if (!option) continue;
-    for (const [packageId, weight] of Object.entries(option.weights ?? {})) {
-      const entry = entries.get(packageId);
+    for (const [capabilityId, weight] of Object.entries(option.weights ?? {})) {
+      const entry = entries.get(capabilityId);
       if (!entry || weight === 0) continue;
       entry.score += weight;
       entry.reasons.push(option.label);
     }
   }
 
-  const positiveTotal = [...entries.values()].reduce((sum, e) => sum + Math.max(e.score, 0), 0);
-  // Array.prototype.sort is stable, so equal scores keep the caller's package order.
-  const ranked: RankedPackage[] = order
-    .map((packageId) => {
-      const { score, reasons } = entries.get(packageId)!;
-      return { packageId, score, share: positiveTotal > 0 ? Math.max(score, 0) / positiveTotal : 0, reasons };
+  const totalScore = [...entries.values()].reduce((sum, entry) => sum + Math.max(entry.score, 0), 0);
+  const ranked = order
+    .map((capabilityId) => {
+      const entry = entries.get(capabilityId)!;
+      return {
+        capabilityId,
+        score: entry.score,
+        share: totalScore > 0 ? Math.max(entry.score, 0) / totalScore : 0,
+        reasons: entry.reasons,
+      };
     })
     .sort((a, b) => b.score - a.score);
 
-  // Nothing scored: lead with the fallback so the hero is never arbitrary.
-  if (!ranked.some((r) => r.score > 0)) {
-    const at = ranked.findIndex((r) => r.packageId === finder.fallback);
-    if (at > 0) ranked.unshift(...ranked.splice(at, 1));
+  if (!ranked.some((item) => item.score > 0)) {
+    const fallbackIndex = ranked.findIndex((item) => item.capabilityId === finder.fallback);
+    if (fallbackIndex > 0) ranked.unshift(...ranked.splice(fallbackIndex, 1));
   }
   return ranked;
 }
 
-export function recommend(
-  finder: Finder,
-  answers: FinderAnswers,
-  packageIds: readonly string[],
-): Recommendation {
-  const ranked = rankPackages(finder, answers, packageIds);
+export function recommend(finder: Finder, answers: FinderAnswers, capabilityIds: readonly string[]): Recommendation {
+  const ranked = rankCapabilities(finder, answers, capabilityIds);
   const primary = ranked[0] ?? null;
   const alternatives = primary
-    ? ranked
-        .slice(1)
-        .filter((r) => r.score > 0 && r.score >= primary.score * ALTERNATIVE_FLOOR)
-        .slice(0, MAX_ALTERNATIVES)
+    ? ranked.slice(1).filter((item) => item.score > 0 && item.score >= primary.score * ALTERNATIVE_FLOOR).slice(0, MAX_ALTERNATIVES)
     : [];
-
-  const defaults: Recommendation['defaults'] = {};
-  let answered = 0;
-  for (const question of finder.questions) {
-    const option = chosenOption(question, answers);
-    if (!option) continue;
-    answered += 1;
-    if (option.sets?.clarity) defaults.clarity = option.sets.clarity;
-    if (option.sets?.urgency) defaults.urgency = option.sets.urgency;
-  }
-
-  const total = finder.questions.length;
-  return { primary, alternatives, defaults, answered, total, complete: answered === total };
+  const answered = finder.questions.filter((question) => chosenOption(question, answers)).length;
+  return { primary, alternatives, answered, total: finder.questions.length, complete: answered === finder.questions.length };
 }
 
-/** The first question without a recognised answer, or null when every question is answered. */
 export function nextQuestion(finder: Finder, answers: FinderAnswers): FinderQuestion | null {
-  return finder.questions.find((q) => !chosenOption(q, answers)) ?? null;
+  return finder.questions.find((question) => !chosenOption(question, answers)) ?? null;
 }

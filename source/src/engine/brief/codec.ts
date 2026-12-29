@@ -71,7 +71,7 @@ function compact(brief: BriefSelection): [string | null, string | null, string[]
   return [personaId, situationId, capabilityIds, platformIds];
 }
 
-/** Encodes category IDs only. Never put names, contact details, notes, prices, or client data in a brief token. */
+/** Encodes category IDs only. Never put names, contact details, notes, commercial terms, or client data in a brief token. */
 export function encodeBrief(brief: BriefSelection): string {
   return PREFIX + toBase64Url(new TextEncoder().encode(JSON.stringify(compact(brief))));
 }

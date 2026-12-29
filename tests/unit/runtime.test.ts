@@ -58,11 +58,11 @@ describe('behavior', () => {
   const day = (d: string) => new Date(`${d}T10:00:00Z`);
 
   it('records signals with counts and first/last timestamps', () => {
-    let b = recordSignal(emptyBehavior(), 'pricing-viewed', day('2027-01-04'));
-    b = recordSignal(b, 'pricing-viewed', day('2027-01-05'));
-    expect(b.signals['pricing-viewed']).toMatchObject({ count: 2, first: '2027-01-04T10:00:00.000Z', last: '2027-01-05T10:00:00.000Z' });
-    expect(hasSignal(b, 'quote-built')).toBe(false);
-    expect(activeSignals(b)).toEqual(['pricing-viewed']);
+    let b = recordSignal(emptyBehavior(), 'finder-used', day('2027-01-04'));
+    b = recordSignal(b, 'finder-used', day('2027-01-05'));
+    expect(b.signals['finder-used']).toMatchObject({ count: 2, first: '2027-01-04T10:00:00.000Z', last: '2027-01-05T10:00:00.000Z' });
+    expect(hasSignal(b, 'readiness-completed')).toBe(false);
+    expect(activeSignals(b)).toEqual(['finder-used']);
   });
 
   it('counts a visit once per day and flags the second day as a return visit', () => {
@@ -89,15 +89,15 @@ describe('feature flags', () => {
   });
 
   it('applies on/off overrides, ignores unknown keys, and cascades parent flags', () => {
-    expect(resolveFeatures(base, '?off=crm,palette,bogus').crm).toBe(false);
-    expect(resolveFeatures(base, '?off=toolkit')).toMatchObject({ roi: false, readiness: false, radar: false });
-    expect(resolveFeatures(base, '?off=pricing').quote).toBe(false);
-    expect(resolveFeatures({ ...base, crm: false }, '?on=crm').crm).toBe(true);
+    expect(resolveFeatures(base, '?off=palette,trust,bogus').trust).toBe(false);
+    expect(resolveFeatures(base, '?off=toolkit')).toMatchObject({ opportunity: false, readiness: false, radar: false });
+    expect(resolveFeatures(base, '?off=opportunity').opportunity).toBe(false);
+    expect(resolveFeatures({ ...base, opportunity: false }, '?on=opportunity').opportunity).toBe(true);
   });
 
   it('serialises only the differences', () => {
     expect(overridesToSearch(base, base)).toBe('');
-    expect(overridesToSearch(base, resolveFeatures(base, '?off=crm'))).toBe('off=crm');
+    expect(overridesToSearch(base, resolveFeatures(base, '?off=opportunity'))).toBe('off=opportunity');
   });
 });
 
@@ -127,26 +127,26 @@ describe('actions and shortcuts', () => {
 
 describe('search', () => {
   const items: SearchItem[] = [
-    { id: '1', kind: 'page', title: 'Pricing', subtitle: 'Packages and rates' },
-    { id: '2', kind: 'package', title: 'Launchpad', subtitle: 'Scoped build', keywords: 'portal mvp pricing' },
+    { id: '1', kind: 'page', title: 'Services', subtitle: 'Capabilities and workflows' },
+    { id: '2', kind: 'capability', title: 'Automation integration', subtitle: 'Workflow connection', keywords: 'portal workflow' },
     { id: '3', kind: 'article', title: 'What a discovery sprint delivers' },
     { id: '4', kind: 'action', title: 'Toggle theme', keywords: 'dark light' },
   ];
 
   it('ranks title matches above keyword matches and requires every token', () => {
-    expect(searchItems(items, 'pricing').map((i) => i.id)).toEqual(['1', '2']);
+    expect(searchItems(items, 'workflow').map((i) => i.id)).toEqual(['1', '2']);
     expect(searchItems(items, 'discovery sprint').map((i) => i.id)).toEqual(['3']);
     expect(searchItems(items, 'discovery nothing')).toEqual([]);
   });
 
   it('returns nothing for an empty query, ignores accents and respects the limit', () => {
     expect(searchItems(items, '  ')).toEqual([]);
-    expect(searchItems(items, 'prïcing').map((i) => i.id)).toEqual(['1', '2']);
+    expect(searchItems(items, 'wörkflow').map((i) => i.id)).toEqual(['1', '2']);
     expect(searchItems(items, 'p', 1)).toHaveLength(1);
   });
 
   it('matches letters in order for longer tokens', () => {
-    expect(searchItems(items, 'lnchpd').map((i) => i.id)).toEqual(['2']);
+    expect(searchItems(items, 'atmtin').map((i) => i.id)).toEqual(['2']);
   });
 });
 

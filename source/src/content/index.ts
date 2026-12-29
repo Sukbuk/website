@@ -1,22 +1,20 @@
 import type {
-  Article, Assessment, Brand, Catalog, Credential, CrmConfig, EngineManifest, Experience, Faq, Finder,
-  Practice, PracticeId, Pricing, PricingPackage, Process, Project, Radar, Service, Site,
+  Article, Assessment, Brand, Catalog, Credential, EngineManifest, Experience, Faq, Finder,
+  Practice, PracticeId, Process, Project, Radar, Service, Site,
   SkillCategory, Track, Trust,
 } from './schema';
 import assessmentJson from './assessment.json';
 import brandJson from './brand.json';
 import credentialsJson from './credentials.json';
-import crmJson from './crm.json';
 import engineJson from './engine.json';
 import experienceJson from './experience.json';
 import faqsJson from './faqs.json';
 import finderJson from './finder.json';
 import insightsJson from './insights.json';
-import pricingJson from './pricing.json';
 import processJson from './process.json';
 import projectsJson from './projects.json';
 import radarJson from './radar.json';
-import servicesJson from './services.json';
+import capabilitiesJson from './capabilities.json';
 import siteJson from './site.json';
 import skillsJson from './skills.json';
 import taxonomyJson from './taxonomy.json';
@@ -35,19 +33,17 @@ const brand = brandJson as Brand;
 const taxonomy = taxonomyJson as { industry: string[]; platform: string[]; engagement: string[] };
 const experience = experienceJson as Experience[];
 const projects = projectsJson as Project[];
-const catalog = servicesJson as Catalog;
+const catalog = capabilitiesJson as Catalog;
 const skills = skillsJson as SkillCategory[];
 const credentials = credentialsJson as Credential[];
 const faqs = faqsJson as Faq[];
-const pricing = pricingJson as Pricing;
-const finder = finderJson as Finder;
+const finder = finderJson as unknown as Finder;
 const assessment = assessmentJson as Assessment;
 const process = processJson as Process;
 const radar = radarJson as Radar;
 const insights = (insightsJson as Article[]).slice().sort((a, b) => b.date.localeCompare(a.date));
 const trust = trustJson as Trust;
 const engine = engineJson as EngineManifest;
-const crm = crmJson as CrmConfig;
 
 // ---- Derived values, computed once so pages never recompute or disagree ----
 
@@ -64,27 +60,15 @@ const publishedPractices = site.practices.filter((p) => !p.draft);
 const isPublished = (id: PracticeId) => publishedPractices.some((p) => p.id === id);
 
 const { tracks, services } = catalog;
-const packages = pricing.packages;
 
 const trackById = (id: string): Track | undefined => tracks.find((t) => t.id === id);
 const serviceById = (id: string): Service | undefined => services.find((s) => s.id === id);
-const packageById = (id: string): PricingPackage | undefined => packages.find((p) => p.id === id);
 const articleById = (id: string): Article | undefined => insights.find((a) => a.id === id);
 
 const tracksFor = (practice: PracticeId): Track[] => tracks.filter((t) => t.practice === practice);
 const servicesForTrack = (track: string): Service[] => services.filter((s) => s.track === track);
 const servicesFor = (practice: PracticeId): Service[] =>
   tracksFor(practice).flatMap((t) => servicesForTrack(t.id));
-const packagesForService = (serviceId: string): PricingPackage[] => packages.filter((p) => p.serviceId === serviceId);
-const packagesForTrack = (track: string): PricingPackage[] =>
-  servicesForTrack(track).flatMap((s) => packagesForService(s.id));
-/** The track a package belongs to, through its service. */
-const trackOfPackage = (pkg: PricingPackage): Track => {
-  const service = serviceById(pkg.serviceId);
-  const track = service && trackById(service.track);
-  if (!track) throw new Error(`Package "${pkg.id}" has no track`);
-  return track;
-};
 
 const projectsFor = (practice: PracticeId): Project[] => projects.filter((p) => p.practice === practice);
 const projectsForTrack = (track: string): Project[] => projects.filter((p) => p.tracks.includes(track));
@@ -109,11 +93,10 @@ export const content = {
   projects,
   tracks,
   services,
-  packages,
+  capabilities: services,
   skills,
   credentials,
   faqs,
-  pricing,
   finder,
   assessment,
   process,
@@ -121,7 +104,6 @@ export const content = {
   insights,
   trust,
   engine,
-  crm,
   collections,
   derived: {
     yearsExperience,
@@ -134,23 +116,19 @@ export const content = {
   isPublished,
   trackById,
   serviceById,
-  packageById,
+  capabilityById: serviceById,
   articleById,
   tracksFor,
   servicesFor,
   servicesForTrack,
-  packagesForService,
-  packagesForTrack,
-  trackOfPackage,
   projectsFor,
   projectsForTrack,
   practice,
 } as const;
 
 export type {
-  Article, ArticleBlock, Assessment, Brand, Catalog, Credential, CrmConfig, EngineManifest, Experience, Faq,
-  FeatureKey, Finder, FinderQuestion, PageId, Practice, PracticeId, Pricing, PricingPackage, Process, ProcessPhase, Project,
-  Radar, RadarItem, Route, Service, SkillCategory, SkillLevel, Site, Track, Transport, Trust,
-  AddOn, Bundle, Clarity, Driver, FixedPackage, Payment, Rate, ScopedPackage, Stage, SubscriptionPackage, Term, Urgency,
-  ScoringRule, SeedDeal,
+  Article, ArticleBlock, Assessment, Brand, Catalog, Credential, EngineManifest, Experience, Faq,
+  FeatureKey, Finder, FinderQuestion, PageId, Practice, PracticeId, Process, ProcessPhase, Project,
+  Radar, RadarItem, Route, Service, SkillCategory, SkillLevel, Site, Track, Trust,
+  Capability,
 } from './schema';

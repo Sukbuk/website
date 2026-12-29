@@ -1,18 +1,18 @@
 {
   "name": "Suko Sulaimon",
-  "title": "Sr. Applications Systems Engineer",
-  "tagline": "Technologist. Developer. AECO tech specialist.",
+  "title": "Founder and AEC technology practitioner",
+  "tagline": "Independent AEC technology studio.",
   "hero": {
-    "eyebrow": "Software and adoption consulting for AECO teams",
-    "headline": "Know what it costs, when it ships, and who builds it, before the first call.",
-    "lede": "Fixed-scope projects, monthly care plans and adoption coaching on Autodesk Platform Services, Revit and Forma. Answer four questions to find your fit, price a project in minutes, or book time directly."
+    "eyebrow": "Practical technology for AEC workflows",
+    "headline": "Make the work between your tools work better.",
+    "lede": "Explore workflow automation, connected project data and team enablement shaped around the realities of architecture, engineering and construction."
   },
   "email": "SukoSulaimon@gmail.com",
   "phone": "+1 (401) 919-0063",
   "location": "Greater Boston, MA",
   "remote": true,
-  "bio": "Sr. Technical Adoption Specialist at Autodesk. I help enterprise customers turn Autodesk technology into practical, measurable value across the architecture, engineering, construction, and operations industry.",
-  "summary": "I help enterprise customers turn Autodesk technology into practical, measurable value across the AECO industry. I work closely with teams to understand how they operate today, where friction exists, and where new capabilities create real improvement — then I coach them on the best practices and emerging technologies that raise their adoption maturity. My focus is Autodesk Forma, Autodesk Platform Services, and custom automation. The goal is to make technology feel actionable rather than abstract.",
+  "bio": "Suko Sulaimon is the founder of an independent AEC technology studio focused on practical workflow improvement, software integration and adoption.",
+  "summary": "I work with design firms, builders, owners, manufacturers and technology partners to understand how work moves across people and systems. Together we find where information gets stuck, identify useful opportunities and shape technology that teams can operate and improve.",
   "focus": [
     "Autodesk Forma",
     "Autodesk Platform Services",
@@ -28,14 +28,14 @@
     "linkedin": "https://www.linkedin.com/in/SukoSulaimon"
   },
   "seo": {
-    "description": "Sr. Technical Adoption Specialist at Autodesk. I coach enterprise AECO teams on technology adoption and build custom solutions on Autodesk Forma, Autodesk Platform Services, and automation."
+    "description": "Independent AEC technology studio helping teams improve workflows, connect project data and adopt practical automation."
   },
   "practices": [
     {
       "id": "consulting",
       "label": "Consulting",
       "headline": "Architecting enterprise solutions",
-      "summary": "Designing, building, and delivering customized solutions for enterprise application integrations — from scoping and constraints through delivery, on Autodesk Platform Services cloud and on-premise products.",
+      "summary": "Designing and delivering practical integrations and workflow software for AEC teams.",
       "cta": {
         "label": "Discuss a project",
         "to": "/contact"
@@ -46,7 +46,7 @@
       "id": "coaching",
       "label": "Coaching",
       "headline": "Raising adoption maturity",
-      "summary": "Coaching enterprise and business plan customers on best practices, emerging capabilities, and business insights across AECO technologies — so teams adopt what they have bought and get measurable value from it.",
+      "summary": "Helping teams turn available AEC technology into shared, repeatable ways of working.",
       "cta": {
         "label": "Discuss coaching",
         "to": "/contact"

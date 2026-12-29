@@ -283,8 +283,6 @@ export function stepAvailableDay(cells: readonly DayCell[], current: string | nu
 export interface BookingParams {
   /** Meeting type id. */
   type?: string;
-  /** Package id the visitor came from. */
-  pkg?: string;
   /** Visitor IANA zone. */
   tz?: string;
   /** Visitor-zone day, YYYY-MM-DD. */
@@ -294,22 +292,17 @@ export interface BookingParams {
 }
 
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
-const ID_RE = /^[\w-]{1,60}$/;
 
-/** Reads and validates `?type=&pkg=&tz=&day=&slot=`; anything invalid is dropped, never thrown. */
+/** Reads and validates `?type=&tz=&day=&slot=`; anything invalid is dropped, never thrown. */
 export function parseBookingParams(
   search: string | URLSearchParams,
   cfg: Pick<SchedulingConfig, 'meetingTypes'>,
-  packageIds?: readonly string[],
 ): BookingParams {
   const params = typeof search === 'string' ? new URLSearchParams(search) : search;
   const out: BookingParams = {};
 
   const type = params.get('type');
   if (type && cfg.meetingTypes.some((m) => m.id === type)) out.type = type;
-
-  const pkg = params.get('pkg');
-  if (pkg && ID_RE.test(pkg) && (!packageIds || packageIds.includes(pkg))) out.pkg = pkg;
 
   const tz = params.get('tz');
   if (tz && isValidTimeZone(tz)) out.tz = tz;
@@ -322,7 +315,7 @@ export function parseBookingParams(
   return out;
 }
 
-const ORDER: (keyof BookingParams)[] = ['type', 'pkg', 'tz', 'day', 'slot'];
+const ORDER: (keyof BookingParams)[] = ['type', 'tz', 'day', 'slot'];
 
 /** The query string for the given state ("" when nothing is set), keys in a fixed order. */
 export function buildBookingSearch(state: BookingParams): string {

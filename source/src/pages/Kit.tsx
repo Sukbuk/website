@@ -56,9 +56,9 @@ export default function Kit() {
         </div>
         <Panel>
           <SpecList>
-            <SpecRow label="Client">Amazon / AWS</SpecRow>
+            <SpecRow label="Client">Example team</SpecRow>
             <SpecRow label="Platform">Revit API · C# · .NET Framework</SpecRow>
-            <SpecRow label="Outcome">80% reduction in design time across 100+ locations.</SpecRow>
+            <SpecRow label="Outcome">Example only — replace with verified, approved evidence.</SpecRow>
           </SpecList>
         </Panel>
       </section>

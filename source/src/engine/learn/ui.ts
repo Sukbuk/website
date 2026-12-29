@@ -419,6 +419,13 @@ export function articleHeadings(article: Article): Heading[] {
 
 export const readingTimeLabel = (minutes: number) => `${minutes} min read`;
 
+export function formatArticleDate(iso: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!match) return iso;
+  const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+  return new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }).format(date);
+}
+
 export function allTags(articles: readonly Article[]): { tag: string; count: number }[] {
   const counts = new Map<string, number>();
   for (const article of articles) for (const tag of article.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
