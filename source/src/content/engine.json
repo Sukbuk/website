@@ -1,9 +1,5 @@
 {
   "version": 1,
-  "brand": {
-    "wordmark": "Suko Sulaimon",
-    "descriptor": "Software and adoption consulting for AECO and enterprise teams"
-  },
   "features": {
     "palette": true,
     "pricing": true,

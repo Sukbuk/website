@@ -93,7 +93,7 @@ export function buildSearchIndex(features: FeatureMap): SearchItem[] {
       items.push({ id: `action:skin:${s.id}`, kind: 'action', title: `Colour skin: ${s.label}`, action: `skin:${s.id}`, icon: 'sparkles', keywords: 'theme colour color accent palette skin' });
     }
   }
-  items.push({ id: 'action:email', kind: 'action', title: `Email ${content.site.name}`, subtitle: content.site.email, action: 'email', icon: 'mail', keywords: 'contact message' });
+  items.push({ id: 'action:email', kind: 'action', title: `Email ${content.brand.name}`, subtitle: content.site.email, action: 'email', icon: 'mail', keywords: 'contact message' });
 
   return items;
 }

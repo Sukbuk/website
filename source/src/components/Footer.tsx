@@ -7,7 +7,7 @@ import { CapacityBadge } from './CapacityBadge';
 import { Icon } from './Icon';
 import { SkinSwitcher } from './SkinSwitcher';
 
-const { site, engine } = content;
+const { site, brand, engine } = content;
 const YEAR = new Date().getFullYear();
 const tel = site.phone.replace(/[^\d+]/g, '');
 const linkClass = 'inline-flex min-h-8 items-center gap-2 rounded-sm text-ink-muted no-underline transition-colors duration-300 ease-standard hover:text-ink';
@@ -24,9 +24,10 @@ export default function Footer() {
           <div className="space-y-4">
             <p className="flex items-center gap-2.5 font-semibold text-ink">
               <span aria-hidden className="size-2.5 rounded-xs bg-accent" />
-              {site.name}
+              {brand.name}
             </p>
-            <p className="text-sm text-ink-muted">{site.title}. {site.tagline}</p>
+            <p className="text-sm text-ink-muted">{brand.descriptor}. {brand.tagline}</p>
+            <p className="max-w-prose text-xs text-ink-muted">{brand.independenceStatement}</p>
             <CapacityBadge />
             <div className="flex flex-wrap gap-3">
               <Button to={engine.nav.cta.to} size="sm" iconRight="arrow-right">{engine.nav.cta.label}</Button>
@@ -66,7 +67,8 @@ export default function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col gap-2 border-t border-rule pt-6 text-sm text-ink-muted sm:flex-row sm:justify-between">
-          <p>&copy; {YEAR} {site.name}. All rights reserved.</p>
+          <p>&copy; {YEAR} {brand.name}. All rights reserved.</p>
+          <p className="text-xs">{brand.trademarkAttribution}</p>
           <p className="font-mono text-xs">REV. {YEAR} · {site.location}</p>
         </div>
       </div>

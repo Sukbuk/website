@@ -52,7 +52,7 @@ export function QuotePrint({ price, now, link }: { price: QuotePrice; now: Date;
       <style>{'@media print { html, body { background: #fff !important; } .quote-print, .quote-print * { color: #000 !important; } }'}</style>
       <header className="flex items-end justify-between gap-6 border-b-2 border-black pb-3">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wide">{content.site.name}</p>
+          <p className="text-sm font-semibold uppercase tracking-wide">{content.brand.name}</p>
           <h1 className="mt-1 text-3xl">Proposal</h1>
         </div>
         <dl className="text-right text-sm">

@@ -10,7 +10,7 @@
     "lint": "oxlint",
     "typecheck": "tsc -p tsconfig.json",
     "check:contrast": "node scripts/check-contrast.mjs",
-    "check:content": "node scripts/check-content.mjs",
+    "check:content": "node scripts/check-content.mjs && node scripts/check-brand.mjs",
     "test": "vitest run",
     "preview": "vite preview",
     "verify": "npm run check:content && npm run check:contrast && npm run typecheck && npm run lint && npm run test && vite build && npm run emit:static"

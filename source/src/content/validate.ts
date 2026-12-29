@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { z } from 'zod';
 import {
-  articleSchema, assessmentSchema, catalogSchema, credentialSchema, crmSchema, engineSchema,
+  articleSchema, assessmentSchema, brandSchema, catalogSchema, credentialSchema, crmSchema, engineSchema,
   experienceSchema, faqSchema, finderSchema, pricingSchema, processSchema, projectSchema,
   radarSchema, siteSchema, skillCategorySchema, taxonomySchema, trustSchema,
 } from './schema';
@@ -13,6 +13,7 @@ import { FEATURE_KEYS } from './schemas/engine';
 import { collectionsOf, concreteRoutes, enabledRoutes, EXPAND_PARAM, resolveUrl } from '../engine/routing/table';
 import { paramNames } from '../engine/routing/match';
 import assessmentJson from './assessment.json';
+import brandJson from './brand.json';
 import credentialsJson from './credentials.json';
 import crmJson from './crm.json';
 import engineJson from './engine.json';
@@ -47,6 +48,7 @@ function parse<T extends z.ZodType>(schema: T, data: unknown, label: string): z.
 }
 
 const site = parse(siteSchema, siteJson, 'site');
+const brand = parse(brandSchema, brandJson, 'brand');
 const taxonomy = parse(taxonomySchema, taxonomyJson, 'taxonomy');
 const experience = parse(z.array(experienceSchema).min(1), experienceJson, 'experience');
 const projects = parse(z.array(projectSchema), projectsJson, 'projects');
@@ -318,6 +320,6 @@ for (const t of seed.tasks) if (t.dealId && !dealById.has(t.dealId)) problem(`cr
 if (problems.length) throw new Error(`Content problems:\n${problems.map((p) => `  ${p}`).join('\n')}`);
 
 export const validated = {
-  site, taxonomy, experience, projects, catalog, skills, credentials, faqs,
+  brand, site, taxonomy, experience, projects, catalog, skills, credentials, faqs,
   pricing, finder, assessment, process, radar, insights, trust, engine, crm, collections,
 };

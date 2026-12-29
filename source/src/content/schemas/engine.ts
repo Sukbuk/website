@@ -73,11 +73,6 @@ const transport = z.discriminatedUnion('type', [
 
 export const engineSchema = z.object({
   version: z.literal(1),
-  brand: z.object({
-    wordmark: nonEmpty,
-    /** One line shown under the wordmark in the footer and palette. */
-    descriptor: nonEmpty,
-  }),
   features: z.object(Object.fromEntries(FEATURE_KEYS.map((k) => [k, z.boolean()])) as Record<FeatureKey, z.ZodBoolean>),
   routes: z.array(routeSchema).min(1),
   nav: navSchema,

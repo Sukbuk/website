@@ -159,7 +159,7 @@ export default function Navigation() {
       <div className="container-base flex h-14 items-center justify-between gap-6">
         <Link to="/" className="flex shrink-0 items-center gap-2.5 rounded-sm font-semibold tracking-tight text-ink no-underline">
           <span aria-hidden className="size-2.5 rounded-xs bg-accent" />
-          {content.site.name}
+          {content.brand.name}
         </Link>
 
         <nav aria-label="Primary" className="hidden h-full lg:block">

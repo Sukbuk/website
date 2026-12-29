@@ -1,9 +1,10 @@
 import type {
-  Article, Assessment, Catalog, Credential, CrmConfig, EngineManifest, Experience, Faq, Finder,
+  Article, Assessment, Brand, Catalog, Credential, CrmConfig, EngineManifest, Experience, Faq, Finder,
   Practice, PracticeId, Pricing, PricingPackage, Process, Project, Radar, Service, Site,
   SkillCategory, Track, Trust,
 } from './schema';
 import assessmentJson from './assessment.json';
+import brandJson from './brand.json';
 import credentialsJson from './credentials.json';
 import crmJson from './crm.json';
 import engineJson from './engine.json';
@@ -30,6 +31,7 @@ import trustJson from './trust.json';
  * what stops ~26 kB of validation code reaching the browser.
  */
 const site = siteJson as Site;
+const brand = brandJson as Brand;
 const taxonomy = taxonomyJson as { industry: string[]; platform: string[]; engagement: string[] };
 const experience = experienceJson as Experience[];
 const projects = projectsJson as Project[];
@@ -100,6 +102,7 @@ const collections = {
 };
 
 export const content = {
+  brand,
   site,
   taxonomy,
   experience: sortedExperience,
@@ -145,7 +148,7 @@ export const content = {
 } as const;
 
 export type {
-  Article, ArticleBlock, Assessment, Catalog, Credential, CrmConfig, EngineManifest, Experience, Faq,
+  Article, ArticleBlock, Assessment, Brand, Catalog, Credential, CrmConfig, EngineManifest, Experience, Faq,
   FeatureKey, Finder, FinderQuestion, PageId, Practice, PracticeId, Pricing, PricingPackage, Process, ProcessPhase, Project,
   Radar, RadarItem, Route, Service, SkillCategory, SkillLevel, Site, Track, Transport, Trust,
   AddOn, Bundle, Clarity, Driver, FixedPackage, Payment, Rate, ScopedPackage, Stage, SubscriptionPackage, Term, Urgency,

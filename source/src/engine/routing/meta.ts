@@ -19,18 +19,18 @@ export interface PageMeta {
  * so a crawler sees the same metadata a visitor's tab shows.
  */
 export function pageMeta(url: string, features: Parameters<typeof enabledRoutes>[1] = content.engine.features): PageMeta {
-  const { site, engine, collections } = content;
+  const { brand, site, engine, collections } = content;
   const routes = enabledRoutes(engine.routes, features);
   const found = resolveUrl(url, routes, collections);
   const pathname = url.split(/[?#]/)[0] || '/';
   // Trailing slash: GitHub Pages serves each route as <route>/index.html and redirects the bare path to it.
-  const siteUrl = new URL(site.seo.url);
+  const siteUrl = new URL(brand.domain);
   const basePath = siteUrl.pathname.replace(/\/+$/, '');
   const canonicalPath = `${basePath}${pathname === '/' ? '/' : `${pathname.replace(/\/+$/, '')}/`}`;
   const canonical = new URL(canonicalPath, siteUrl.origin).toString();
 
   if (!found) {
-    return { title: `Page not found | ${site.name}`, name: 'Page not found', description: site.seo.description, canonical, noindex: true, route: null, params: {} };
+    return { title: `Page not found | ${brand.name}`, name: 'Page not found', description: site.seo.description, canonical, noindex: true, route: null, params: {} };
   }
 
   const { route, params } = found;
@@ -57,6 +57,6 @@ export function pageMeta(url: string, features: Parameters<typeof enabledRoutes>
     }
   }
 
-  const title = route.path === '/' ? site.seo.defaultTitle : `${name} | ${site.name}`;
+  const title = route.path === '/' ? `${brand.name} | ${brand.tagline}` : `${name} | ${brand.name}`;
   return { title, name: route.path === '/' ? 'Home' : name, description, canonical, noindex: route.noindex, route, params };
 }

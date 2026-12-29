@@ -26,7 +26,7 @@ export function QuoteActions({ items, price, onSend }: { items: readonly Selecti
         size="md"
         label="Copy proposal text"
         done="Proposal text copied"
-        text={() => proposalText(content.pricing, { items: [...items] }, price, { brand: content.site.name })}
+        text={() => proposalText(content.pricing, { items: [...items] }, price, { brand: content.brand.name })}
       />
       <Button variant="secondary" icon="download" onClick={() => window.print()} className="sm:col-span-2 lg:col-span-1 xl:col-span-2">
         Print or save as PDF

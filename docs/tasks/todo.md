@@ -617,7 +617,7 @@ chunk.
 **Review:** The project path is now `/website/`; GitHub Pages host-domain references remain unchanged.
 **Verification:** `cd source && npm run verify` passes, and the built HTML points to `/website/manifest.webmanifest`.
 
-## 23. Round 4 — Price-free public studio site + private business studio (PLAN ONLY; awaiting approval)
+## 23. Round 4 — Price-free public site + private business studio (Phase 1 approved)
 
 > This repo and its Pages site are **public**. This section records architecture and decisions only. Rates,
 > margins, benchmarks, pipeline data and research notes belong in the **private studio repo**, never here.
@@ -634,7 +634,7 @@ chunk.
 | Internal home | Separate **private** GitHub repo (sibling directory scaffolded here, remote created by the user). |
 | ICPs | AEC design firms, GCs/VDC, owners/operators, building-product manufacturers, Autodesk resellers/partners. |
 | Capacity | Part-time, 20+ hrs/week (base input of the private model). |
-| Scope | Plan only until approved. |
+| Scope | Phase 1 approved; no price-removal or full site redesign work has started. |
 
 ### Principle: scope is public, price is private
 
@@ -645,7 +645,7 @@ Two surfaces, one shared brief-token contract:
 
 ### 23.1 Phase 0 — Guardrails and clearance (no code)
 
-- [ ] User confirms this plan; reply "approved" to start Phase 1.
+- [x] User confirms this plan; reply "approved" to start Phase 1.
 - [ ] Brand clearance: registrar, USPTO + Massachusetts (+ EUIPO if selling in the EU) searches for the final name in IC 042 / 035 / 041 (+ 009 if shipping add-ins); LinkedIn page slug.
 - [ ] Read the current Autodesk Legal Notices and Trademarks page by hand (automated fetch returned 403). No Autodesk marks in the name, domain or handles; no "partner/certified/authorized" claims.
 - [ ] Founder confirms employment-agreement terms (IP assignment, confidential information, outside activity) and written permission for any named client.
@@ -653,10 +653,14 @@ Two surfaces, one shared brief-token contract:
 
 ### 23.2 Phase 1 — Private studio scaffold and non-destructive extraction
 
-- [ ] Scaffold `../studio` as a sibling directory with its own git repo, README and `.gitignore`; it must never be copied into `source/` or the Pages artifact.
-- [ ] Copy (do not delete yet) the pricing engine, `pricing.json`, `crm.json`, CRM modules and their tests into the studio. Prove the studio tests pass on their own.
-- [ ] Introduce a single brand source of truth `source/src/content/brand.json` (name, descriptor, tagline, slug, domain, independence statement, trademark attribution). All titles, JSON-LD, manifest, `llms.txt`, footer and OG text read from it; a content check fails on a hard-coded brand string elsewhere.
-- [ ] Define the **brief-token contract** (`b1.`) with golden test vectors duplicated in both repos.
+- [x] Scaffold `../studio` as a sibling directory with its own git repo, README and `.gitignore`; it must never be copied into `source/` or the Pages artifact.
+- [x] Copy (do not delete yet) the pricing engine, `pricing.json`, `crm.json`, CRM modules and their tests into the studio. Prove the studio tests pass on their own.
+- [x] Introduce a single brand source of truth `source/src/content/brand.json` (name, descriptor, tagline, slug, domain, independence statement, trademark attribution). All titles, JSON-LD, manifest, `llms.txt`, footer and OG text read from it; a content check fails on a hard-coded brand string elsewhere.
+- [x] Define the **brief-token contract** (`b1.`) with golden test vectors duplicated in both repos.
+
+**Phase 1 review (2026-12-28):** Created the local `../studio` git repository on `main` with no remote configured; the user must create/connect the private remote. Copied pricing, CRM, lead support, required content schemas/data and 17 relevant test files without deleting public copies. Added the standalone package scripts and lockfile. The shared `b1.` contract and golden vector are in `docs/engine/BRIEF-TOKEN.md` and duplicated in the studio. `SukSmith` is only a configurable, uncleared placeholder. The sibling repo is outside the website worktree and the Pages workflow publishes `source/dist` only.
+
+**Verification:** Website `npm run verify` passes: 32 test files / 558 tests, typecheck, content and brand checks, contrast, lint (7 existing warnings), Vite build and static emission. Studio `npm test` passes: 17 files / 333 tests; `npm run typecheck` passes. Built home metadata and JSON-LD use `brand.json`. No website deploy was triggered.
 
 ### 23.3 Phase 2 — Public price strip with guards
 

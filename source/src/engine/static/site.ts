@@ -20,7 +20,7 @@ const xml = escapeHtml;
 
 function noscriptFor(c: Content, meta: PageMeta): string {
   const features = c.engine.features;
-  const basePath = new URL(c.site.seo.url).pathname.replace(/\/+$/, '');
+  const basePath = new URL(c.brand.domain).pathname.replace(/\/+$/, '');
   const sitePath = (path: string) => `${basePath}${path}`;
   const heading = meta.route?.page === 'home' ? c.site.hero.headline : meta.name;
   const links = c.engine.nav.primary
@@ -29,7 +29,7 @@ function noscriptFor(c: Content, meta: PageMeta): string {
     .join('');
   return [
     '<main style="max-width:44rem;margin:0 auto;padding:2rem 1rem;font-family:system-ui,sans-serif;line-height:1.5">',
-    `<p>${escapeHtml(c.site.name)}</p>`,
+    `<p>${escapeHtml(c.brand.name)}</p>`,
     `<h1>${escapeHtml(heading)}</h1>`,
     `<p>${escapeHtml(meta.description)}</p>`,
     `<nav aria-label="Primary"><ul>${links}<li><a href="${sitePath('/contact')}">Contact</a></li></ul></nav>`,
@@ -57,7 +57,7 @@ export function sitemapXml(c: Content = content): string {
 }
 
 export function robotsTxt(c: Content = content): string {
-  const basePath = new URL(c.site.seo.url).pathname.replace(/\/+$/, '');
+  const basePath = new URL(c.brand.domain).pathname.replace(/\/+$/, '');
   const hidden = c.engine.routes
     .filter((r) => r.noindex)
     .map((r) => `${basePath}${r.path.replace(/\/\*$/, '') || '/'}`);
@@ -66,17 +66,17 @@ export function robotsTxt(c: Content = content): string {
     `Allow: ${basePath || '/'}/`,
     ...hidden.map((p) => `Disallow: ${p}`),
     '',
-    `Sitemap: ${new URL(`${basePath}/sitemap.xml`, new URL(c.site.seo.url).origin).toString()}`,
+    `Sitemap: ${new URL(`${basePath}/sitemap.xml`, new URL(c.brand.domain).origin).toString()}`,
   ];
   return `${lines.join('\n')}\n`;
 }
 
 export function webManifest(c: Content = content): string {
-  const basePath = new URL(c.site.seo.url).pathname.replace(/\/+$/, '');
+  const basePath = new URL(c.brand.domain).pathname.replace(/\/+$/, '');
   return `${JSON.stringify(
     {
-      name: c.site.name,
-      short_name: c.site.name.split(' ')[0],
+      name: c.brand.name,
+      short_name: c.brand.name.split(' ')[0],
       description: c.site.seo.description,
       start_url: `${basePath}/`,
       display: 'minimal-ui',
@@ -101,7 +101,7 @@ export function llmsTxt(c: Content = content): string {
       ? 'Prices listed on this site are approved; the written quote is the binding figure.'
       : 'Prices listed on this site are proposed and not yet final; the written quote is the binding figure.';
   return [
-    `# ${c.site.name}`,
+    `# ${c.brand.name}`,
     '',
     `> ${c.site.seo.description}`,
     '',
@@ -131,6 +131,7 @@ export function buildStaticSite(template: string, c: Content = content): StaticF
     return renderShell(template, meta, {
       jsonLd: jsonLdFor(meta, c),
       noscript: noscriptFor(c, meta),
+      ogSiteName: c.brand.name,
       ogType: meta.route?.page === 'article' ? 'article' : undefined,
     });
   };

@@ -6,7 +6,7 @@ import { renderShell } from '../../../source/src/engine/static/html';
 import { jsonLdFor } from '../../../source/src/engine/static/jsonld';
 import { buildStaticSite, robotsTxt, sitemapXml } from '../../../source/src/engine/static/site';
 
-const baseUrl = `${new URL(content.site.seo.url).pathname.replace(/\/$/, '')}/`;
+const baseUrl = `${new URL(content.brand.domain).pathname.replace(/\/$/, '')}/`;
 const template = readFileSync(new URL('../../../source/index.html', import.meta.url), 'utf8').replaceAll('%BASE_URL%', baseUrl);
 const files = buildStaticSite(template);
 const byPath = (p: string) => files.find((f) => f.path === p)?.contents ?? '';
@@ -19,10 +19,11 @@ describe('renderShell', () => {
   const meta = { ...pageMeta('/pricing'), title: 'A "quoted" <title>', description: 'Fish & chips' };
 
   it('swaps the head tags and escapes attribute text', () => {
-    const html = renderShell(template, meta, { jsonLd: [], noscript: '<p>hi</p>' });
+    const html = renderShell(template, meta, { jsonLd: [], noscript: '<p>hi</p>', ogSiteName: content.brand.name });
     expect(html).toContain('<title>A &quot;quoted&quot; &lt;title&gt;</title>');
     expect(html).toContain('content="Fish &amp; chips"');
     expect(html).toContain(`<link rel="canonical" href="${meta.canonical}" />`);
+    expect(html).toContain(`<meta property="og:site_name" content="${content.brand.name}" />`);
     expect(html).toContain('<noscript><p>hi</p></noscript>');
   });
 
@@ -51,6 +52,7 @@ describe('buildStaticSite', () => {
     for (const { url } of routes) {
       const html = byPath(shellPath(url));
       expect(html).toContain(`<link rel="canonical" href="${pageMeta(url).canonical}" />`);
+      expect(html).toContain(`<meta property="og:site_name" content="${content.brand.name}" />`);
       expect(html.match(/<title>/g)).toHaveLength(1);
       expect(html.match(/rel="canonical"/g)).toHaveLength(1);
       expect(html.match(/name="description"/g)).toHaveLength(1);
@@ -70,14 +72,14 @@ describe('buildStaticSite', () => {
     expect(sitemapXml()).not.toContain('/website/crm');
     expect(robotsTxt()).toContain('Allow: /website/');
     expect(robotsTxt()).toContain('Disallow: /website/crm');
-    expect(robotsTxt()).toContain(`Sitemap: ${content.site.seo.url}/sitemap.xml`);
+    expect(robotsTxt()).toContain(`Sitemap: ${content.brand.domain}/sitemap.xml`);
   });
 
   it('lists indexable routes in the sitemap with trailing-slash URLs and article dates', () => {
     const xml = sitemapXml();
     const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-    expect(locs).toContain(`${content.site.seo.url}/`);
-    expect(locs.every((l) => l.startsWith(content.site.seo.url) && l.endsWith('/'))).toBe(true);
+    expect(locs).toContain(`${content.brand.domain}/`);
+    expect(locs.every((l) => l.startsWith(content.brand.domain) && l.endsWith('/'))).toBe(true);
     const first = content.insights[0];
     expect(xml).toContain(`/insights/${first.id}/</loc>\n    <lastmod>${first.date}</lastmod>`);
   });
@@ -88,7 +90,7 @@ describe('buildStaticSite', () => {
   });
 
   it('keeps canonical URLs and the web manifest under the project-site path', () => {
-    expect(pageMeta('/services').canonical).toBe(`${content.site.seo.url}/services/`);
+    expect(pageMeta('/services').canonical).toBe(`${content.brand.domain}/services/`);
     expect(byPath('manifest.webmanifest')).toContain('"start_url": "/website/"');
     expect(byPath('manifest.webmanifest')).toContain('"src": "/website/favicon.svg"');
     expect(byPath('index.html')).toContain('href="/website/contact"');
@@ -101,8 +103,9 @@ describe('structured data', () => {
 
   it('is valid JSON on every shell and always names the business', () => {
     for (const f of files.filter((x) => x.path.endsWith('.html') && x.path !== '404.html')) {
-      expect(ldNodes(f.contents)[0]['@type']).toBe('ProfessionalService');
+      expect(ldNodes(f.contents)[0]).toMatchObject({ '@type': 'ProfessionalService', name: content.brand.name });
     }
+    expect(pageMeta('/').title).toBe(`${content.brand.name} | ${content.brand.tagline}`);
   });
 
   it('adds nodes that match what each page shows', () => {

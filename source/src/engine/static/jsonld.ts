@@ -9,7 +9,7 @@ type Node = Record<string, unknown>;
 const SCHEMA = 'https://schema.org';
 
 const absolute = (c: Content, path: string): string => {
-  const siteUrl = new URL(c.site.seo.url);
+  const siteUrl = new URL(c.brand.domain);
   const basePath = siteUrl.pathname.replace(/\/+$/, '');
   const routePath = path === '/' ? '/' : `/${path.replace(/^\/+/, '')}`;
   return new URL(`${basePath}${routePath}`, siteUrl.origin).toString();
@@ -22,7 +22,7 @@ function business(c: Content): Node {
     '@context': SCHEMA,
     '@type': 'ProfessionalService',
     '@id': businessId(c),
-    name: site.name,
+    name: c.brand.name,
     url: absolute(c, '/'),
     description: site.seo.description,
     email: site.email,
@@ -72,7 +72,7 @@ function service(c: Content, name: string, description: string, url: string, pac
 
 /** Home, then every ancestor path that is itself a page, then this page. */
 function breadcrumbs(c: Content, meta: PageMeta): Node | null {
-  const basePath = new URL(c.site.seo.url).pathname.replace(/\/+$/, '');
+  const basePath = new URL(c.brand.domain).pathname.replace(/\/+$/, '');
   const pathname = new URL(meta.canonical).pathname.slice(basePath.length).replace(/\/$/, '');
   if (!pathname) return null;
   const segments = pathname.split('/').filter(Boolean);
@@ -100,7 +100,7 @@ export function jsonLdFor(meta: PageMeta, c: Content = content): Node[] {
   const page = meta.route?.page;
 
   if (page === 'home') {
-    nodes.push({ '@context': SCHEMA, '@type': 'WebSite', name: c.site.name, url: absolute(c, '/'), publisher: { '@id': businessId(c) } });
+    nodes.push({ '@context': SCHEMA, '@type': 'WebSite', name: c.brand.name, url: absolute(c, '/'), publisher: { '@id': businessId(c) } });
   }
 
   if (page === 'track') {

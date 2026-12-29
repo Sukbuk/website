@@ -34,7 +34,7 @@ export async function submitLead(input: Partial<LeadInput>, opts: { source?: str
   const { ingestLocalLead } = await import('./crmStore');
   const results = await deliverLead(content.engine.leads.transports, lead, {
     saveLocal: ingestLocalLead,
-    brand: content.site.name,
+    brand: content.brand.name,
     responseTime: content.engine.leads.responseTime,
   });
   return {

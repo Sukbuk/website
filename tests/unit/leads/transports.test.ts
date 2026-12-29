@@ -1,10 +1,11 @@
 import type { Transport } from '../../../source/src/content/schema';
+import { content } from '../../../source/src/content';
 import { decodeLeadToken, encodeLeadToken } from '../../../source/src/engine/leads/token';
 import { deliverLead, leadSummary, primaryOutcome } from '../../../source/src/engine/leads/transports';
 import type { DeliveryResult } from '../../../source/src/engine/leads/transports';
 import { makeLead } from './fixtures';
 
-const BRAND = 'Suko Sulaimon';
+const BRAND = content.brand.name;
 const RESPONSE = 'Replies usually arrive within two business days.';
 
 const local: Transport = { type: 'local' };
@@ -77,7 +78,7 @@ describe('deliverLead: mailto', () => {
     const url = result.url as string;
     expect(url.startsWith('mailto:SukoSulaimon@gmail.com?subject=')).toBe(true);
     expect(url).not.toMatch(/[\s+]/);
-    expect(new URL(url).searchParams.get('subject')).toBe('Suko Sulaimon: enquiry from Ada Lovelace');
+    expect(new URL(url).searchParams.get('subject')).toBe(`${BRAND}: enquiry from Ada Lovelace`);
     const body = mailBody(url);
     expect(body).toContain(`${leadSummary(lead).split('\n').join('\r\n')}\r\n\r\nLead token (do not edit): L1.`);
     expect(body.endsWith(`\r\n\r\nLead token (do not edit): ${encodeLeadToken(lead)}`)).toBe(true);
